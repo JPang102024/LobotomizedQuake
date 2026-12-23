@@ -41,8 +41,8 @@ still move at 30. So far this has only been tested in the first level.
 | Control | What it does |
 |---|---|
 | Mouse | look around |
-| Left, right button | fire, jump |
-| Wheel | next and previous weapon |
+| Left, right mouse button | fire, jump |
+| Mouse Wheel | next and previous weapon |
 | W, S | walk forward and back |
 | A, D | step left and right |
 | Q, E | turn left and right |
