@@ -6,6 +6,7 @@ extern ent_t *D_06074a2c;
 extern void func_0601e044();
 
 #include "SPAWN.H"
+/* do something else: n is the new stage; start its first picture */
 static __inline__ void set_state(ent_t *e, int n)
 {
     S16(e, 24) = n;
@@ -13,7 +14,8 @@ static __inline__ void set_state(ent_t *e, int n)
     e->info->f40 = 0;
 }
 
-/* wake up: look for the player, start chasing */
+/* Wake up: if the player is in sight, make a sound (snd, -1 for none) and go after them.
+   The speed is 2 to the power "speed", in units for each step. */
 void func_06036e70(ent_t *e, int speed, int snd)
 {
     int dx, dz;

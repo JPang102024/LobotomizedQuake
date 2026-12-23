@@ -27,6 +27,7 @@ static __inline__ ent_t *see(info_t *i, int max)
     return func_0602c7d8(i, D_06074a2c->info) ? D_06074a2c : 0;
 }
 
+/* do something else: n is the new stage; start its first picture */
 static __inline__ void anim(ent_t *e, int n)
 {
     S16(e, 24) = n;
@@ -34,7 +35,9 @@ static __inline__ void anim(ent_t *e, int n)
     e->info->f40 = 0;
 }
 
-/* idle monster: look for the player and start walking towards them */
+/* A monster that waits: look for the player and start walking towards them.
+   It looks once every 32 steps. Each monster has its own number (e + 30), so they do not all
+   look in the same step, which would slow the game down. */
 void func_06036f58(ent_t *e, int speed, int snd)
 {
     if ((S16(e, 30) & 31) != (D_0606494c & 31))
@@ -43,6 +46,7 @@ void func_06036f58(ent_t *e, int speed, int snd)
     e->info->vel.z = 0;
     if (!e->f32)
     {
+        /* how far it can see: 1600 units, or 600 for kind 17 */
         if (e->kind == 17)
             e->f32 = see(e->info, 0x2580000);
         else

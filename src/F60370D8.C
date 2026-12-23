@@ -11,7 +11,9 @@ static __inline__ int dist(vec_t *a, vec_t *b)
     return func_060128ac(a->x - b->x, a->y - b->y, a->z - b->z);
 }
 
-/* what can e do to its target: 0 nothing, 1 sees it, 2 hears it, 3 too far */
+/* What can e do about its enemy? 0 nothing, so wander; 1 it sees it; 2 it does not see it, but there is a
+   way to it (put in e->path); 3 too far away. Nobody sees a player with the Ring of Shadows, and
+   monsters on land and enemies in the water leave each other alone. */
 int func_060370d8(ent_t *e, int hear, int arg)
 {
     int d;

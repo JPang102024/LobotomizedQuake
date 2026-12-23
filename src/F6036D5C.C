@@ -5,6 +5,7 @@
 extern short *D_060b0a20;
 extern vec_t func_06036b2c();
 
+/* do something else: n is the new stage; start its first picture */
 static __inline__ void set_state(ent_t *e, int n)
 {
     S16(e, 24) = n;
@@ -12,12 +13,14 @@ static __inline__ void set_state(ent_t *e, int n)
     e->info->f40 = 0;
 }
 
-/* steer towards the target, along the path if it is out of sight; 1 = nothing to follow */
+/* Follow an enemy that is out of sight, from one sector to the next along a path.
+   fly = also go up and down. Returns 1 when it is over: the enemy is in sight, or there is no path. */
 int func_06036d5c(ent_t *e, int fly, int speed)
 {
     vec_t v;
     int r;
 
+    /* no enemy: wait */
     if (e->f32 == 0) {
         set_state(e, 0);
         e->state = -1;
