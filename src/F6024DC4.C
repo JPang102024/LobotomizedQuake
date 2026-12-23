@@ -55,7 +55,7 @@ static __inline__ void puff(ent_t *e)
     func_0603e818(&v, e->info->sect);
 }
 
-/* fiend: jumps, and claws at whoever is near */
+/* knight: strikes at whoever is near */
 void func_06024dc4(ent_t *me, int msg, int a, ent_t *b)
 {
     ent_t *e = me;

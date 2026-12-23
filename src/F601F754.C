@@ -63,7 +63,7 @@ static __inline__ void arrive(ent_t *e)
     }
 }
 
-/* scrag: floats towards the player and bites */
+/* rotfish: swims towards the player and bites */
 void func_0601f754(ent_t *me, int msg, int a, ent_t *b)
 {
     ent_t *e = me;

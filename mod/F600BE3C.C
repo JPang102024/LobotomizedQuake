@@ -44,7 +44,8 @@ static __inline__ void place(int n)
         sign(D_060745b8[n].text);
 }
 
-/* run the player through the frames of buttons from b up to a */
+/* Run the player through the last b screen refreshes, one by one. The buttons of each are kept in
+   a ring of 16 (D_06074860); a is where the newest one ends. */
 void func_0600be3c(int a, int b)
 {
     key_t *k = (key_t *)D_06061bf0;
@@ -56,6 +57,7 @@ void func_0600be3c(int a, int b)
         i += 16;
     while (i != a) {
         pad = D_06074860[i];
+        /* map on and C held: left and right change its size, instead of turning */
         if (D_06074a28 && !(D_06061be0[D_06061bf0[2]] & pad)) {
             if (!(pad & 0x4000)) {
                 func_0601574c();
@@ -66,11 +68,14 @@ void func_0600be3c(int a, int b)
                 pad |= 0x8000;
             }
         }
+        /* which buttons are different from last time, and which were just pressed */
         changed = D_0605bee8 ^ pad;
         down = ~pad & changed;
+        /* no control: dead, or held for a moment */
         if (!D_06065834 || D_0605bdc4) {
             if (D_0605bdc4)
                 D_0605bdc4--;
+            /* dead: lower the weapon, and let the view tip up to the sky */
             if (D_06065830) {
                 func_06032500(0, 0x40000);
                 func_06016de0();
@@ -85,6 +90,7 @@ void func_0600be3c(int a, int b)
                     D_0605bc44 = 0;
             }
         } else {
+            /* under water. When coming up out of it, get a few pushes upwards */
             if ((D_06074b74->flags & 16) && D_06074b4c > 2)
                 D_06074c70 = 5;
             else {
@@ -101,10 +107,12 @@ void func_0600be3c(int a, int b)
                     D_06074c70--;
                 }
             }
+            /* a special way to play in which the player always swims */
             if (D_06074a40.items & 64)
                 mod_swim(pad, changed);
             else
                 mod_walk(pad, changed);
+            /* lean over a little when stepping sideways: with analog triggers as far as they are pressed */
             if (D_0607488c && D_06061be0[KEY(g)] == 8 && D_06061be0[D_06061bf0[7]] == 128)
                 D_06065828 = FIXED_MUL(0x30000, (D_06074858 - D_06074892) << 8);
             else if (!(D_06061be0[D_06061bf0[7]] & pad) || !(D_06061be0[KEY(g)] & pad)) {
@@ -112,6 +120,7 @@ void func_0600be3c(int a, int b)
                     D_06065828 += 0x6000;
                 if (!(D_06061be0[KEY(g)] & pad) && D_06065828 > -0x30000)
                     D_06065828 -= 0x6000;
+            /* and straighten up again */
             } else {
                 if (D_06065828) {
                     if (D_06065828 > 0) {
@@ -125,6 +134,7 @@ void func_0600be3c(int a, int b)
                     }
                 }
             }
+            /* a blow also tips the view; this dies away */
             if (D_0606582c) {
                 if (D_0606582c > 0) {
                     D_0606582c -= 0x9000;
@@ -138,6 +148,7 @@ void func_0600be3c(int a, int b)
                 }
             }
             D_06074c80[2] = D_06065828 - D_0606582c;
+            /* dead: a sound, and thrown backwards */
             if (D_06074a40.hp <= 0) {
                 D_06065830 = 1;
                 D_06074b44 = 1;
@@ -152,15 +163,18 @@ void func_0600be3c(int a, int b)
                 D_06074b74->vel.z -= func_0604b75c(D_06074c80[0]) * 5;
                 D_06065888 = 120;
             }
+            /* fire button held: fire, unless the weapon is still busy */
             if (!(D_06061be0[D_06061bf0[0]] & pad)) {
                 if (func_0601d194())
                     func_06032630();
             } else
                 D_0605bee4 = 0;
+            /* next and previous weapon */
             if (D_06061be0[k->f] & down)
                 func_06034508((unsigned char)(D_06074a40.flags >> 8));
             if (D_06061be0[k->e] & down)
                 func_06034534((unsigned char)(D_06074a40.flags >> 8));
+            /* turn the view; keep the direction within half a circle, and up and down within 90 degrees */
             D_06074c80[0] += D_0605bc48;
             D_06074c80[1] += D_0605bc44;
             if (D_06074c80[0] > 0xb40000)
@@ -172,6 +186,7 @@ void func_0600be3c(int a, int b)
             if (D_06074c80[1] < -0x5a0000)
                 D_06074c80[1] = -0x5a0000;
         }
+        /* move, and tell what was bumped into */
         save = D_06074b74->flags;
         if (D_06074a40.items & 64)
             D_06074b74->flags |= 16;
@@ -185,6 +200,7 @@ void func_0600be3c(int a, int b)
         }
         if (D_06074a40.items & 64)
             D_06074b74->flags = save;
+        /* secret areas and signs belong to the sector the player is in */
         place(D_06074a2c->info->sect);
         func_0603422c(D_0605bc48);
         i++;

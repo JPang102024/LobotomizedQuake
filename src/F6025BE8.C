@@ -80,7 +80,7 @@ static __inline__ void puff(ent_t *e)
     func_0603e818(&v, e->info->sect);
 }
 
-/* grunt: shoots at the player */
+/* enforcer: shoots at the player */
 void func_06025be8(ent_t *me, int msg, int a, ent_t *b)
 {
     ent_t *e = me;

@@ -32,6 +32,7 @@ static __inline__ void tint(int a, int b, int c)
     D_0605bddc[2] = z;
 }
 
+/* show a message for 240 screen refreshes (4 seconds) */
 static __inline__ void say(char *s)
 {
     if (s) {
@@ -40,7 +41,9 @@ static __inline__ void say(char *s)
     }
 }
 
-/* the player touches thing e; returns 0 if there is no use for it */
+/* The player touches thing e: pick it up. Returns 0 if there is no use for it, so it stays.
+   D_06074a40 is the player's state: [0] weapons and runes, [4] health, [5] how much the armour
+   stops (%), [6] armour left, [7] settings (4 = easy game). */
 int func_0600d9e8(ent_t *e)
 {
     int kind, w, a, b;
@@ -49,15 +52,19 @@ int func_0600d9e8(ent_t *e)
         return 0;
     kind = e->kind;
     switch (kind) {
+    /* things that are only remembered, one bit for each */
     case 205 ... 226:
         D_06074a40[1] |= 1 << (kind - 205);
         D_0605bf00 = 1;
         D_0605bf00_4 = 2;
         D_0605bf00_8 = 6;
         break;
+    /* a backpack with m rounds for weapon n */
     case 265: {
         int n = ((unsigned char *)e)[26], m = ((unsigned char *)e)[27], t;
 
+        /* This comes back for all ammunition below: if the player holds the best weapon there is
+           ammunition for, and the new ammunition makes a better one usable, change to that one. */
         w = func_0600d5dc();
         t = func_0600d65c(n, m);
         if (!t)
@@ -82,6 +89,7 @@ int func_0600d9e8(ent_t *e)
         func_06009d00(D_06065760_8);
         break;
     }
+    /* small health: 15, or 20 in an easy game; never above 100 */
     case 46:
         if (D_06074a40[4] > 99)
             return 0;
@@ -96,6 +104,7 @@ int func_0600d9e8(ent_t *e)
             D_06074a40[4] = 100;
         func_0601df28(0, D_060b0a42);
         break;
+    /* health: 25, or 30 in an easy game */
     case 28:
         if (D_06074a40[4] > 99)
             return 0;
@@ -110,6 +119,7 @@ int func_0600d9e8(ent_t *e)
             D_06074a40[4] = 100;
         func_0601df28(0, D_060b0a42 + 1);
         break;
+    /* megahealth: 100 more, up to 200; starts to drain after 5 seconds */
     case 44:
         if (D_06074a40[4] > 199)
             return 0;
@@ -120,6 +130,7 @@ int func_0600d9e8(ent_t *e)
         func_0601df28(0, D_060b0a42 + 2);
         func_06009d00((char *)0x0600d8ac /* You receive 100 health */);
         break;
+    /* green, yellow and red armour */
     case 88:
     case 98:
     case 99:
@@ -139,6 +150,7 @@ int func_0600d9e8(ent_t *e)
             b = 200;
             break;
         }
+        /* only if it is better than what is left of the old one */
         if (D_06074a40[5] * D_06074a40[6] >= a * b)
             return 0;
         D_06074a40[5] = a;
@@ -146,6 +158,7 @@ int func_0600d9e8(ent_t *e)
         func_0601df28(0, D_060b0a42 + 3);
         func_06009d00((char *)0x0600d8c4 /* You got the armor */);
         break;
+    /* weapons: each comes with some ammunition, and is taken in hand at once */
     case 1:
         D_06074a40[0] |= 0x400;
         func_0600d65c(kind, 5);
@@ -188,6 +201,7 @@ int func_0600d9e8(ent_t *e)
         func_0601df28(0, D_060b0a42 + 4);
         func_06009d00((char *)0x0600d96c /* You got the Thunderbolt */);
         break;
+    /* shells: 20 or 40 */
     case 9:
     case 29:
         w = func_0600d5dc();
@@ -198,6 +212,7 @@ int func_0600d9e8(ent_t *e)
         func_0601df28(0, D_060b0a42 + 5);
         func_06009d00((char *)0x0600d984 /* You got the shells */);
         break;
+    /* nails: 25 or 50 */
     case 12:
     case 47:
         w = func_0600d5dc();
@@ -208,6 +223,7 @@ int func_0600d9e8(ent_t *e)
         func_0601df28(0, D_060b0a42 + 5);
         func_06009d00((char *)0x0600d998 /* You got the nails */);
         break;
+    /* rockets: 5 or 10 */
     case 2:
     case 7:
         w = func_0600d5dc();
@@ -218,6 +234,7 @@ int func_0600d9e8(ent_t *e)
         func_0601df28(0, D_060b0a42 + 5);
         func_06009d00((char *)0x0600d9ac /* You got the rockets */);
         break;
+    /* cells: 6 or 12 */
     case 11:
     case 48:
         w = func_0600d5dc();
@@ -228,19 +245,23 @@ int func_0600d9e8(ent_t *e)
         func_0601df28(0, D_060b0a42 + 5);
         func_06009d00((char *)0x0600d9c0 /* You got the cells */);
         break;
+    /* not for picking up */
     case 70:
     case 74:
         return 0;
+    /* silver key; its name depends on the level (key, runekey or keycard) */
     case 24:
         D_0605bc58 |= 1;
         func_0601df28(0, D_060b0a42 + D_0605bf10[D_0605bf0c]);
         func_06009d00(D_0605bf1c[0][D_0605bf0c]);
         break;
+    /* gold key */
     case 27:
         D_0605bc58 |= 2;
         func_0601df28(0, D_060b0a42 + D_0605bf10[D_0605bf0c]);
         func_06009d00(D_0605bf1c[1][D_0605bf0c]);
         break;
+    /* the four runes. The first one also sends a signal to the level (0xfeeb) */
     case 101 ... 104:
         D_06074a40[0] |= 0x10000 << (kind - 101);
         func_0601df28(0, D_060b0a42 + 7);
@@ -248,6 +269,7 @@ int func_0600d9e8(ent_t *e)
         if (kind == 101)
             func_0602a7d4(D_060b1540, 12, 0xfeeb, 0);
         break;
+    /* Ring of Shadows, Quad Damage, Biosuit, Pentagram of Protection */
     case 93:
         func_0600a758();
         break;
@@ -263,6 +285,7 @@ int func_0600d9e8(ent_t *e)
     case 69:
         func_0600aacc();
         break;
+    /* the map: shows all of the level */
     case 95:
         func_060157a0();
         func_06009d00(func_0603488c(3, 22));
@@ -272,6 +295,7 @@ int func_0600d9e8(ent_t *e)
         func_0601df28(0, D_060b0a42 + 4);
         break;
     }
+    /* a yellow flash for everything that was taken */
     tint(47, 47, 0);
     return 1;
 }

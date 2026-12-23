@@ -17,6 +17,7 @@ typedef struct { unsigned short v[4]; short next, flags, len, quad, pad[8]; int 
 typedef struct { short a[8], flags, pad[5]; } sect_t;     /* 28 bytes */
 extern wall_t *D_0607459c;
 extern sect_t *D_060745b8;
+/* does the floor or wall that was hit have the mark 0x200? Then a dead body does not come to rest on it */
 static __inline__ int soft(int hit)
 {
     wall_t *w = &D_0607459c[hit & 0xffff];
@@ -28,6 +29,7 @@ extern int D_06074a24;
 
 extern ent_t *func_0601ecf8(int, vec_t *, vec_t *, int, int, int, int, int, int, char, char, char);
 
+/* a flash, sparks and a bang, for a monster that appears */
 static __inline__ void explode(vec_t *p, int sect)
 {
     func_0603e818(p, sect);
@@ -35,7 +37,7 @@ static __inline__ void explode(vec_t *p, int sect)
     func_0601e044(0, p, D_060b1270[164]);
 }
 
-/* a monster that waits out of sight comes out when its number is called */
+/* A monster that waits out of sight comes out when its number is called (not in an easy game). */
 static __inline__ void wake(ent_t *e, int msg)
 {
     int k;
@@ -58,6 +60,7 @@ static __inline__ void tell(ent_t *e)
         func_0602a7d4(D_060c2620, 12, ((unsigned char *)e)[27] + 9000, 0);
 }
 
+/* start to move: go to the list of things that get time steps */
 static __inline__ void join(ent_t *e)
 {
     if (!S8(e, 64) && !(e->info->flags & 128)) {
@@ -66,6 +69,7 @@ static __inline__ void join(ent_t *e)
     }
 }
 
+/* disappear in a puff of sparks */
 static __inline__ void puff(ent_t *e)
 {
     vec_t v;
@@ -76,16 +80,20 @@ static __inline__ void puff(ent_t *e)
     func_0603e818(&v, e->info->sect);
 }
 
-/* wizard: flies about, and spits at the player */
+/* Scrag (wizard): flies about, and spits at the player.
+   What e + 24 says it is doing: 0 waiting, 1 looking for someone, 2 deciding, 3 flying closer,
+   4 and 5 circling left or right, 6 spitting, 7 dying, 8 dead. */
 void func_06020708(ent_t *me, int msg, int a, ent_t *b)
 {
     ent_t *e = me;
     int hit = 0, r = 0;
 
     switch (msg) {
+    /* hurt */
     case 10:
         join(e);
         hit = func_06036a34(e, a, b, -40);
+        /* killed: fall down, and lie there for 10 seconds */
         if (hit == 1) {
             if (S16(e, 24) == 7 || S16(e, 24) == 8)
                 break;
@@ -95,11 +103,13 @@ void func_06020708(ent_t *me, int msg, int a, ent_t *b)
             tell(e);
             S16(e, 62) = 300;
             func_06036ac8(e);
+        /* hit so hard that it bursts */
         } else if (hit == 2) {
             func_0601f14c(e, 7);
             tell(e);
             func_0602a810(me);
         } else {
+            /* only hurt: circle to one side for 2 seconds */
             if (S16(e, 24) == 7 || S16(e, 24) == 8)
                 break;
             func_06036c94(e, 2);
@@ -113,12 +123,14 @@ void func_06020708(ent_t *me, int msg, int a, ent_t *b)
     case 12:
         wake(e, a);
         break;
+    /* the player sees it: wake up */
     case 5:
         join(e);
         if (!S16(e, 24))
             func_06036d28(e, 1);
         e->info->s74 = func_060365f8(e->info->sect);
         break;
+    /* its enemy is dead: forget it */
     case 25:
         if (a == (int)e->f32)
             e->f32 = 0;
@@ -129,9 +141,11 @@ void func_06020708(ent_t *me, int msg, int a, ent_t *b)
     case 0:
         r = func_06014e10(e->info);
         hit = func_06015310(e->info);
+        /* no enemy any more: look for one */
         if (S16(e, 24) && S16(e, 24) != 7 && S16(e, 24) != 8 && !e->f32)
             func_06036d28(e, 1);
         switch (S16(e, 24)) {
+        /* look: not for someone under water, nor for a player with the Ring of Shadows */
         case 1:
             if (!e->f32)
                 e->f32 = func_060368dc(e->info, 0x7080000);
@@ -149,6 +163,7 @@ void func_06020708(ent_t *me, int msg, int a, ent_t *b)
             e->info->vel.x = func_0604b75c(e->info->f32);
             e->info->vel.z = func_0604b710(e->info->f32);
             break;
+        /* one time in two spit; else fly closer if far away (300 units), or circle */
         case 2:
             if (func_0601312c() & 1) {
                 func_0603683c(e, e->f32);
@@ -165,6 +180,7 @@ void func_06020708(ent_t *me, int msg, int a, ent_t *b)
             S16(e, 60) = 40;
             func_06036d28(e, hit);
             break;
+        /* closer, and to the same height */
         case 3:
             e->info->vel.x = func_0604b75c(e->info->f32);
             e->info->vel.z = func_0604b710(e->info->f32);
@@ -172,6 +188,7 @@ void func_06020708(ent_t *me, int msg, int a, ent_t *b)
             if (!S16(e, 60)--)
                 func_06036d28(e, 2);
             break;
+        /* round the enemy, with its face to it */
         case 4:
             func_0603683c(e, e->f32);
             e->info->f76 = func_06013018(0x5a0000 - e->info->f32);
@@ -192,6 +209,7 @@ void func_06020708(ent_t *me, int msg, int a, ent_t *b)
             if (!S16(e, 60)--)
                 func_06036d28(e, 2);
             break;
+        /* the picture in which it spits (128) sends the shot off */
         case 6:
             e->info->vel.x = 0;
             e->info->vel.y = 0;
@@ -207,6 +225,8 @@ void func_06020708(ent_t *me, int msg, int a, ent_t *b)
                 func_0601ecf8(e->info->sect, &v, &d, (int)e, e->info->f76, -k, 75, 9, 0, 0, 0, 0);
             }
             if (r & 0x4000) {
+                /* One time in two spit again. The mark in e + 56 looks meant to allow this only once, but it is
+                   cleared again right after, so it can go on */
                 if ((func_0601312c() & 1) && !S32(e, 56)) {
                     func_06036d28(e, 6);
                     S32(e, 56) = 1;
@@ -215,6 +235,7 @@ void func_06020708(ent_t *me, int msg, int a, ent_t *b)
                 S32(e, 56) = 0;
             }
             break;
+        /* dying: when it reaches the ground, count down and disappear */
         case 7:
         case 8:
             if (((hit & 0x20000) || (e->info->flags & 32)) && S16(e, 24) == 8 && !soft(hit)) {

@@ -12,6 +12,7 @@ extern void func_06013478();
 extern int func_06028f2c(int, int, short, short);
 extern int func_0602911c(int, int, short, short);
 
+/* the next 4 bytes of the list, as one number */
 static __inline__ int read32(void)
 {
     int v;
@@ -21,7 +22,7 @@ static __inline__ int read32(void)
     return v;
 }
 
-/* stand the things in a list on the floor */
+/* stand the things in a list on the floor, unless they are more than 3 units above it */
 static __inline__ void settle(ent_t *list)
 {
     ent_t *e;
@@ -43,13 +44,16 @@ static __inline__ void settle(ent_t *list)
     }
 }
 
-/* make everything that the level's list asks for */
+/* Make everything that the level's list asks for: monsters, items, doors, lifts, triggers.
+   D_06074574 says what kind each thing is, and where in the data its settings start. Each kind has
+   its own maker function, which reads as many settings as it needs. */
 void func_0602abd8(void)
 {
     parm_t p;
     int i, j, a, b, c, d;
     info_t *o;
 
+    /* the player first (kind 13), because other things look for the player */
     for (i = 0; i < D_060745a4; i++) {
         if (D_06074574[i].kind == 13) {
             D_0606a490 = D_06074574[i].at;
@@ -64,9 +68,11 @@ void func_0602abd8(void)
             continue;
         D_0606a490 = D_06074574[i].at;
         switch (D_06074574[i].kind) {
+        /* a sound that plays now and then */
         case 155:
             func_0603bdcc();
             break;
+        /* lifts and platforms, wall buttons, counters, triggers and switches */
         case 146:
             func_0603b3a8(read16());
             break;
@@ -82,15 +88,19 @@ void func_0602abd8(void)
         case 169 ... 172:
             func_060387ec(D_06074574[i].kind);
             break;
+        /* fixed guns */
         case 166 ... 168:
             func_0602a508(D_06074574[i].kind);
             break;
+        /* teleporters */
         case 164:
             func_06029cc0();
             break;
+        /* a secret place that keeps an item */
         case 165:
             func_0602a07c();
             break;
+        /* the player again: skip the settings */
         case 13:
             {
                 int j;
@@ -99,14 +109,17 @@ void func_0602abd8(void)
                     read16();
             }
             break;
+        /* a small monster that waits, and bursts when the player comes near */
         case 81:
             func_06028180(read16());
             break;
+        /* the talking head */
         case 67:
             a = read16();
             b = read16();
             func_06038588(a, b);
             break;
+        /* a wall that opens for the player with the rune */
         case 68:
             func_060298f0(read16());
             break;
@@ -116,6 +129,7 @@ void func_0602abd8(void)
         case 60:
             func_060292e4(read16());
             break;
+        /* platforms between two heights */
         case 50:
         case 62:
         case 63:
@@ -130,6 +144,7 @@ void func_0602abd8(void)
             c = read16();
             func_0602911c(a, D_06074574[i].kind, b, c);
             break;
+        /* doors; 54 to 57 need a key */
         case 49:
         case 54 ... 58:
             func_060287bc(D_06074574[i].kind, read16());
@@ -143,12 +158,15 @@ void func_0602abd8(void)
         case 53:
             func_0603902c(read16());
             break;
+        /* a floor that drops */
         case 52:
             func_06028c3c(read16());
             break;
         case 51:
             func_060289c0(read16());
             break;
+        /* monsters: rotfish, scrag, vore, grunt, fiend, Shub-Niggurath, Chthon, spawn, zombie,
+           death knight, knight, ogre, enforcer, dog, shambler */
         case 23:
             func_0602aa50(&p);
             func_0601fd00(&p);
@@ -209,21 +227,26 @@ void func_0602abd8(void)
             func_0602aa50(&p);
             func_06027060(&p);
             break;
+        /* torches and flames */
         case 109 ... 124:
             func_0602aa50(&p);
             func_06027eb0(&p, D_06074574[i].kind);
             break;
+        /* boxes that break open when they are shot */
         case 89:
         case 90:
             func_06038eb8(read16(), D_06074574[i].kind);
             break;
+        /* something from an earlier game? skipped */
         case 100:
             D_0606a490 += 10;
             break;
+        /* a camera for the title screen and the end of a level */
         case 254:
             func_0602aa50(&p);
             func_0603794c(&p);
             break;
+        /* items to pick up */
         case 0 ... 12:
         case 24 ... 29:
         case 44 ... 48:
@@ -249,6 +272,7 @@ void func_0602abd8(void)
             func_06027c00(a, b << 16, c << 16, d << 16, D_06074574[i].kind);
             D_0606a490 += 2;
             break;
+        /* things that can be pushed, then doors and buttons that want a key */
         case 255:
         case 257:
         case 259:
@@ -265,6 +289,7 @@ void func_0602abd8(void)
             func_0602aa50(&p);
             func_0603a03c(&p, D_06074574[i].kind);
             break;
+        /* a pad that throws the player */
         case 97:
             func_0602aa50(&p);
             func_06039e30(&p);
@@ -272,6 +297,7 @@ void func_0602abd8(void)
         case 230:
             func_0601e630(read16());
             break;
+        /* scenery and marked places; these have more settings of their own */
         case 38:
         case 232 ... 240:
             func_0602aa50(&p);
@@ -282,6 +308,7 @@ void func_0602abd8(void)
             if (D_06074574[i].kind == 232 || D_06074574[i].kind == 233)
                 j = 0;
             break;
+        /* master of the arena */
         case 71:
             func_0602aa50(&p);
             func_0603c880(&p);
@@ -289,6 +316,7 @@ void func_0602abd8(void)
         }
     }
     func_06013478();
+    /* put these on the floor whatever their height */
     for (j = 0; j < 485; j++) {
         if (D_060b1550[j].e.kind != 0x2004 && (D_060b1550[j].e.kind == 251 || D_060b1550[j].e.kind == 68 || D_060b1550[j].e.kind == 46 || D_060b1550[j].e.kind == 28 || D_060b1550[j].e.kind == 29 || D_060b1550[j].e.kind == 47 || D_060b1550[j].e.kind == 2 || D_060b1550[j].e.kind == 11 || D_060b1550[j].e.kind == 48 || D_060b1550[j].e.kind == 12 || D_060b1550[j].e.kind == 7 || D_060b1550[j].e.kind == 9 || D_060b1550[j].e.kind == 44)) {
             o = D_060b1550[j].e.info;

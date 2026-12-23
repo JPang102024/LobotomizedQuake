@@ -40,7 +40,7 @@ static __inline__ void tell(ent_t *e)
         func_0602a7d4(D_060c2620, 12, ((unsigned char *)e)[27] + 9000, 0);
 }
 
-/* monster that walks up to the player and throws things */
+/* zombie: walks up to the player and throws things; gets up again unless it is blown to bits */
 void func_060240c8(ent_t *me, int msg, int a, ent_t *b)
 {
     ent_t *e = me;

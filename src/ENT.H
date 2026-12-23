@@ -13,6 +13,18 @@ typedef struct {
     int f76, f80, f84, f88;     /* 76 */
 } info_t;
 
+/* Everything in a level (monster, door, item, trigger...) is one of these. think() is its brain: it is
+   called with a message number that says what happened. The numbers seen so far:
+      0  one step of time (30 a second)       1  the player came into its sector
+      2  a shot hit its wall                   3  the player is squeezed under it
+      4  the player stands on it or touches it
+      5  it is about to be drawn, so it can be seen
+     10  hurt: how much, and by whom          11  a thing was removed from the level
+     12  signal with a number, sent by switches, doors and so on
+     20  pushed                               21  the player bumped into it
+     22  the player walked against its wall   23, 24  teleporters finding each other
+     25  a monster was killed
+   'kind' says what it is, 'type' the group it belongs to (5 = monsters and the player). */
 typedef struct ent {
     short kind, type;           /*  0 */
     struct ent *next, *prev;    /*  4 */

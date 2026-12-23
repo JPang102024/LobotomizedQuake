@@ -8,7 +8,7 @@ extern int D_060b14f0[], D_0605bc30;
 extern short D_060b1270[], *D_060b0a20;
 extern void func_06036b00(), func_06036d28(), func_0600d0e0(), func_0602a7c4(), func_0603695c(), func_0602a810(), func_0601e044(), func_0601f00c();
 
-/* the last monster: bursts when it is hit from its other half's place */
+/* Shub-Niggurath, the last monster: bursts when it is hit from its other half's place */
 void func_0602303c(ent_t *me, int msg, int a, ent_t *by)
 {
     ent_t *e = me;

@@ -15,6 +15,7 @@ extern short func_06016c40();
 extern save_t *func_060317d4();
 extern int func_06043fd4();
 
+/* one letter: shadow 0 = normal, 1 = dark and see-through */
 static __inline__ void letter(int x, int y, int font, int c, int shadow)
 {
     if (shadow == 0)
@@ -23,7 +24,8 @@ static __inline__ void letter(int x, int y, int font, int c, int shadow)
         func_06012540(x, y, font, c);
 }
 
-/* centred text broken into lines w wide */
+/* Centred text, broken into lines w wide. Takes words one by one; when the next one does not fit,
+   or at a line break, draws the line so far. */
 static __inline__ void centred(int x, int y, int w, int font, unsigned char *str, int shadow)
 {
     int wd, cx, yy;
@@ -62,7 +64,7 @@ static __inline__ void centred(int x, int y, int w, int font, unsigned char *str
     }
 }
 
-/* text from the left, broken into lines w wide */
+/* Text from the left, broken into lines w wide. A word that does not fit goes to the next line. */
 static __inline__ void left(int x, int y, int w, int font, unsigned char *str, int shadow)
 {
     int right, cx, wd, yy;
@@ -93,6 +95,7 @@ static __inline__ void left(int x, int y, int w, int font, unsigned char *str, i
     }
 }
 
+/* the four corners of a box */
 static __inline__ void rect(pos_t *p, int x, int y, int w, int h)
 {
     p[0].x = x;
@@ -105,6 +108,7 @@ static __inline__ void rect(pos_t *p, int x, int y, int w, int h)
     p[3].y = y + h;
 }
 
+/* make a box one dot smaller on every side */
 static __inline__ void shrink(pos_t *p)
 {
     p[0].x++;
@@ -117,7 +121,10 @@ static __inline__ void shrink(pos_t *p)
     p[3].y--;
 }
 
-/* draw the items of the menu */
+/* Draw the parts of a menu page, one after another. sel is the chosen part, down is not zero
+   while its button is held.
+   Kinds of part: 0 box, 1 centred text, 2 button, 4 text from the left, 5 line that can be
+   chosen, 6 saved game, 7 plain text. */
 void func_0602fc0c(int sel, int down)
 {
     pos_t p[5];
@@ -128,6 +135,7 @@ void func_0602fc0c(int sel, int down)
 
     for (i = 0; i < D_0606b4b4; i++) {
         switch (D_060c3270[i].type) {
+        /* a plain box */
         case 0: {
             int x, y;
 
@@ -144,6 +152,7 @@ void func_0602fc0c(int sel, int down)
             func_060357c8(192, D_060c3270[i].f32, p, 0);
             break;
         }
+        /* a button: box, black edge, then light and dark lines so that it looks raised */
         case 2: {
             int x, y;
             int mode;
@@ -151,6 +160,7 @@ void func_0602fc0c(int sel, int down)
             mode = 192;
             x = D_060c3270[i].x >> 16;
             y = D_060c3270[i].y >> 16;
+            /* half see-through when it is not the chosen one */
             if (i != sel)
                 mode |= 2;
             p[0].x = x;
@@ -165,6 +175,7 @@ void func_0602fc0c(int sel, int down)
             func_06035960(mode, 0x8000, p, 0);
             shrink(p);
             p[4] = p[0];
+            /* raised, or pushed in while the button is held */
             if (i != sel || !down) {
                 func_06035af8(mode, 0xff39, &p[0], 0);
                 func_06035af8(mode, 0xd4a5, &p[1], 0);
@@ -175,6 +186,7 @@ void func_0602fc0c(int sel, int down)
                 shrink(p);
                 func_06035960(mode, 0xd4a5, p, 0);
             }
+            /* its name, in the middle */
             x = D_060c3270[i].x >> 16;
             x += D_060c3270[i].f24 / 2;
             y = D_060c3270[i].y >> 16;
@@ -184,6 +196,7 @@ void func_0602fc0c(int sel, int down)
             left(x, y, D_060c3270[i].f24, 1, (unsigned char *)D_060c3270[i].f40, 0);
             break;
         }
+        /* centred text; the shadow is drawn twice to make it darker */
         case 1: {
             int x, y;
 
@@ -194,6 +207,7 @@ void func_0602fc0c(int sel, int down)
             centred(x, y, D_060c3270[i].f24, 1, (unsigned char *)D_060c3270[i].f40, 0);
             break;
         }
+        /* the same from the left */
         case 4: {
             int x, y;
 
@@ -212,6 +226,7 @@ void func_0602fc0c(int sel, int down)
             func_060121a4(x, y, D_060c3270[i].f32, D_060c3270[i].f40);
             break;
         }
+        /* a line that can be chosen; the chosen one slowly changes colour, following a sine wave */
         case 5:
             if (i == sel) {
                 int k;
@@ -224,6 +239,7 @@ void func_0602fc0c(int sel, int down)
             } else
                 func_060121a4(D_060c3270[i].x >> 16, D_060c3270[i].y >> 16, 2, D_060c3270[i].f40);
             break;
+        /* a saved game: date, time, and six small pictures of what the player had */
         case 6: {
             save_t *t;
 
@@ -254,6 +270,7 @@ void func_0602fc0c(int sel, int down)
             }
             pt.y = D_060c3270[i].y >> 16;
             pt.x = (D_060c3270[i].x >> 16) + 135;
+            /* six pictures: the full one if the player had it, else the empty one */
             for (j = 0; j < 6; j++) {
                 pt.y = (D_060c3270[i].y >> 16) + D_06064838[j];
                 if ((t->flags >> j) & 1)

@@ -7,7 +7,7 @@ extern vec_t D_060b14a0, D_060b14b0, D_060b14c0, D_060b14d0, D_060b14e0, D_060b1
 extern int func_06013018(), func_0604b75c(), func_0604b710(), func_06014e10(), func_06036868(), func_06036734(), func_0603a714(), func_06039520();
 extern void func_06036b00(), func_06036c94(), func_0603695c(), func_060375b0(), func_06013054(), func_0600ead8();
 
-/* the final monster: throws fire until the bolts between the pillars have hit it three times */
+/* Chthon: throws fire until the bolts between the pillars have hit it three times */
 void func_06023440(ent_t *me, int msg, int a)
 {
     ent_t *e = me;

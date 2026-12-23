@@ -187,7 +187,7 @@ int func_0602dfcc(void)
                     else
                         func_060091c0(D_0602dd20);
                     break;
-                /* all weapons, full ammo */
+                /* all weapons, both keys, full ammo */
                 case 3:
                     D_0605bc58 |= 3;
                     D_06074a40.flags |= 0xfc00;

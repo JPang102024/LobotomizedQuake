@@ -110,7 +110,7 @@ void func_06032990(void)
         break;
     /* thunderbolt */
     case 7:
-        /* cheat: a monster's shot instead */
+        /* cheat: the enforcer's shot instead */
         if ((ITEMS & 2) && D_060b0a20[77] > -1) {
             CELLS--;
             x = RND4;
@@ -219,7 +219,7 @@ void func_06032990(void)
             }
             break;
         }
-        /* shotgun: 6 pellets of 4 */
+        /* shotgun: 6 pellets of 4; with the cheat, one shot of the scrag */
         case 1:
             if ((ITEMS & 2) && D_060b0a20[75] > -1) {
                 SHELLS--;
@@ -266,7 +266,7 @@ void func_06032990(void)
             break;
         /* double-barrelled shotgun: 14 pellets of 4, and more spread */
         case 2:
-            /* cheat: three shots side by side, 10 degrees apart */
+            /* cheat: the death knight's fire, three shots side by side, 10 degrees apart */
             if ((ITEMS & 2) && D_060b0a20[14] > -1) {
                 SHELLS -= 2;
                 SHELLS2 -= 2;
@@ -389,7 +389,7 @@ void func_06032990(void)
             pos.x = D_06074b74->pos.x + (dir.x << 5) + (dir.x << 4) + vel.x;
             pos.y = D_06074b74->pos.y + (dir.y << 5) + (dir.y << 4) + vel.y;
             pos.z = D_06074b74->pos.z + (dir.z << 5) + (dir.z << 4) + vel.z;
-            /* cheat: a monster's missile that leaves a trail */
+            /* cheat: the vore's missile */
             if (D_060b0a20[76] > -1 && (ITEMS & 2))
                 func_060201fc(func_060154cc(&pos, D_06074b74->sect), pos.x, pos.y, pos.z, func_06013018(YAW + 0x5a0000), 0, D_06074a2c, 76, 1);
             else
