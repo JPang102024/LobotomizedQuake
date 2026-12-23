@@ -44,7 +44,7 @@ This version lets the mouse turn the view, and has a small white crosshair. Swit
 1. Press F10 (Settings), choose Input, and set Port 2 to "Shuttle Mouse".
    Leave Port 1 on "Control Pad": the keyboard uses that one.
 2. For smooth movement, close Ymir and open Ymir.toml in its folder with Notepad. Change
-       SH2ClockFactor = 100      to 300  (about 60 pictures a second instead of 20)
+       SH2ClockFactor = 100      to 300  (about 60 frames per second instead of 20)
    and, below [Input.Port2.ShuttleMouse],
        Sensitivity = 4.0         to 1.0  (finer steps; a bit higher turns faster)
 3. Click the game picture so that Ymir takes the mouse, then click once more to connect it.
