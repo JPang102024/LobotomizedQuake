@@ -14,7 +14,9 @@ extern int func_0604c5c4(), func_0601261c(), func_06016c40(), func_06016854();
 extern void func_0604c4e4(), func_0603caa8(), func_060355c0();
 extern void func_06035304(short, short, short, short, short *, short *);
 
-/* draw a thing as flat pictures, with its shadow on the floor */
+/* Draw a thing that is made of flat pictures: most items, shots and explosions, with a round shadow
+   on the floor. In o->flags: 4 no shadow, 8 bright for one picture, 0x400000 always bright,
+   0x8000 always the same size, 0x10000 cut off at its feet. */
 void func_0601b840(info_t *o, int m, vec_t *pos, int sect)
 {
     vec_t t, v;
@@ -26,6 +28,7 @@ void func_0601b840(info_t *o, int m, vec_t *pos, int sect)
     v.y = o->pos.y - o->radius;
     v.z = o->pos.z;
     func_0604c4e4(m, &v, &t);
+    /* too close or behind the player */
     if (t.z <= 0x1fffff)
         return;
     shade = 0;
@@ -34,12 +37,14 @@ void func_0601b840(info_t *o, int m, vec_t *pos, int sect)
         o->flags &= ~8;
     } else if (o->flags & 0x400000)
         shade = 5;
+    /* where it is on the screen, and how large */
     func_0603caa8(&t, &p);
     scale = o->f36;
     scale = func_0604c5c4(scale * 160, t.z);
     if (o->flags & 0x8000)
         scale = 0x10000;
     size = scale >> 10;
+    /* a monster near the middle of the screen: aim at it. The closest one wins */
     if (o->f56 && ((ent_t *)o->f56)->type == 5 && p.x >= -19 && p.x <= 19) {
         dd = (t.z >> 16) + abs(p.y << 4) + abs(p.x << 4);
         if (dd < D_06069254) {
@@ -47,6 +52,7 @@ void func_0601b840(info_t *o, int m, vec_t *pos, int sect)
             D_060b09f4 = o;
         }
     }
+    /* the shadow: smaller the higher the thing is, and flatter the lower the player looks at it */
     if (!(o->flags & 4)) {
         pos_t q;
         vec_t g;
@@ -78,6 +84,7 @@ void func_0601b840(info_t *o, int m, vec_t *pos, int sect)
             func_060355c0(r);
         }
     }
+    /* its pictures: one or more, each with its own place; 1 and 2 turn it round */
     k = o->f40 + D_060b0a0c[o->s70];
     for (j = D_060b0a30[k].a; j < D_060b0a30[k + 1].a; j++) {
         x = D_060b0a1c[j].a;
@@ -93,6 +100,7 @@ void func_0601b840(info_t *o, int m, vec_t *pos, int sect)
             f |= 32;
         pic = func_06016c40(D_060b0a1c[j].c);
         type = func_06016854(D_060b0a1c[j].c);
+        /* pictures of kind 3 and 4 are stored twice as large */
         if (type != 1 && type != 4) {
             gour_t c;
 
@@ -100,6 +108,7 @@ void func_0601b840(info_t *o, int m, vec_t *pos, int sect)
                 r[2] >>= 1;
                 r[3] >>= 1;
             }
+            /* how bright: its own light, very bright, or normal */
             if (o->flags & 0x80000)
                 c.c[0] = o->s74;
             else if (shade == 5)
@@ -118,6 +127,7 @@ void func_0601b840(info_t *o, int m, vec_t *pos, int sect)
             func_06035304(f | 0x500, 0x14a0, shade << 8, pic, r, 0);
         }
     }
+    /* the whole screen again */
     if (o->flags & 0x10000) {
         r[0] = 0;
         r[1] = 10;

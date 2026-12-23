@@ -9,13 +9,14 @@ extern void func_06009d00(), func_0603d618(), func_060121a4(), func_060090c8();
 extern void func_06012434(int, int, int, unsigned short, unsigned short, char *);
 #define MIN(a, b) ((a) > (b) ? (b) : (a))
 
-/* the screen between levels: a story text, the rolling credits, or the level's totals */
+/* The screen between levels: a story text, the rolling credits, or the level's totals. */
 void func_0600e4b4(void)
 {
     char s[8];
     int i, j, y, k, n, x, first, w;
     char *p;
 
+    /* every few seconds: "press A to continue", and that the game can be saved */
     if (!D_06074bd8 && !D_06065888) {
         func_06009d00(D_0605bf3c[D_06065970]);
         if (func_06031aa0())
@@ -24,6 +25,7 @@ void func_0600e4b4(void)
             D_06065970 = 0;
         D_06074bd8 = 120;
     }
+    /* the story: whole lines first, then the line that is being typed */
     if (D_06074b58) {
         j = 0;
         y = -64;
@@ -36,6 +38,7 @@ void func_0600e4b4(void)
         }
         if (D_06074b54 < D_0605bc5c[D_06074b50])
             func_060121a4(D_060748b0[D_06074b50][j], y, 1, D_06074b80);
+    /* the credits: D_06074b68 is how far they have rolled */
     } else if (D_0605bc34) {
         first = 1;
         D_06074b68++;
@@ -43,6 +46,7 @@ void func_0600e4b4(void)
             D_06065888 = 150;
         else
             D_06065888 = 0;
+        /* level 33 shows them for ever, the others go back to the title screen at the end */
         if (D_0605bc28 == 33 && D_06074b68 > 2430)
             D_0605bf34 = 1;
         if (D_0605bc28 == 33 && D_06074b68 > 3500) {
@@ -52,6 +56,7 @@ void func_0600e4b4(void)
             D_06074ca4 = 1;
             func_060090c8(4, 1);
         }
+        /* only the lines that are on the screen; n is how far down a line is */
         for (i = D_06074c64; i < MIN(D_06074c64 + 26, 180); i++) {
             n = D_0605b3b8[i].y - D_06074b68;
             if (n > 10)
@@ -62,6 +67,7 @@ void func_0600e4b4(void)
                     D_06074c64 = i;
                 }
                 k = 0;
+                /* a text may have several lines; each is centred */
                 p = D_0605b3b8[i].s;
                 do {
                     D_060657a8[k++] = *p;
@@ -69,6 +75,7 @@ void func_0600e4b4(void)
                         D_060657a8[k - 1] = 0;
                         x = -func_0601259c(1, D_060657a8) / 2;
                         if (x) {
+                            /* lines for only one of the two endings; else the colour of the line */
                             if ((D_0605bc28 == 33 && (D_0605b3b8[i].flags & 8)) || (D_0605bc28 != 33 && (D_0605b3b8[i].flags & 16)))
                                 ;
                             else if (D_0605b3b8[i].flags & 1)
@@ -89,6 +96,7 @@ void func_0600e4b4(void)
             }
         }
     } else {
+        /* the totals: pictures with the words, then time, secrets and kills */
         s[1] = 0;
         s[0] = -99;
         func_0603d618(-96, -96, s, 0, 64);
@@ -108,6 +116,7 @@ void func_0600e4b4(void)
             func_0603d618(w - 5, -52, s, 23, 0);
         func_06043fd4(s, D_0600cd34, D_06074bcc);
         func_0603d618(80, -52, s, 23, 0);
+        /* the last level shows the totals of the whole game */
         if (D_06074a40.level == 32) {
             w = func_06012160(s, D_06074a40.s14, 23);
             func_0603d618(w - 5, -12, s, 23, 0);

@@ -179,7 +179,7 @@ int func_0602dfcc(void)
                     else
                         func_060091c0(D_0602dcf8);
                     break;
-                /* Paul Mode: writes "Paulmode" on the screen */
+                /* Paul Mode: nothing hurts the player; writes "Paulmode" on the screen */
                 case 2:
                     D_0605bc50 = !D_0605bc50;
                     if (D_0605bc50)
@@ -286,7 +286,7 @@ int func_0602dfcc(void)
                     else
                         func_060091c0(D_0602de04);
                     break;
-                /* "the good stuff": also changes the music of some levels */
+                /* "the good stuff": another loading picture (+TELE.PIC) for the first level of each episode */
                 case 20:
                     if (D_06074a40.items & 0x400) {
                         func_060091c0(D_0602de18);

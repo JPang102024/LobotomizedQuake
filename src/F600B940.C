@@ -8,7 +8,8 @@ extern char D_06061bf6, D_06061bf7, D_06061bf1;
 extern unsigned short D_06061be0[];
 extern int func_0604b75c(), func_0604b710();
 
-/* swimming: turn, look, step sideways and push forward with the buttons that are down */
+/* The special way to play in which the player always swims (settings bit 64): turn and look, step
+   sideways, and push forward in the direction of the view. See func_0600ae48 for the names. */
 void func_0600b940(unsigned short pad)
 {
     vec_t a, acc;
@@ -25,6 +26,7 @@ void func_0600b940(unsigned short pad)
     D_06074b74->f52 = 0;
     max = 200000;
     w = 12000;
+    /* look up and down: the stick, with some smoothing, or the direction buttons */
     if (D_0607489a) {
         v = D_0605bc44 * 15 + D_06074884 * 1700;
         v >>= 4;
@@ -69,6 +71,7 @@ void func_0600b940(unsigned short pad)
                 D_0605bc44 = 0;
         }
     }
+    /* step left, step right: analog triggers or buttons */
     if (D_0607488c && D_06061be0[D_06061bf6] == 8) {
         acc.x -= func_0604b75c(ang) * D_06074892 >> 4;
         acc.z -= func_0604b710(ang) * D_06074892 >> 4;
@@ -83,6 +86,7 @@ void func_0600b940(unsigned short pad)
         acc.x += func_0604b75c(ang) * 60 >> 2;
         acc.z += func_0604b710(ang) * 60 >> 2;
     }
+    /* turn: the stick, or the direction buttons */
     if (D_0607489a) {
         v = D_0605bc48 * 15 + -D_06074898 * 1700;
         v >>= 4;
@@ -127,6 +131,7 @@ void func_0600b940(unsigned short pad)
                 D_0605bc48 = 0;
         }
     }
+    /* the jump button swims forward, where the player looks */
     if (!(D_06061be0[D_06061bf1] & pad)) {
         a.x = -func_0604b710(D_06074c80[0]);
         a.y = 0;
@@ -138,11 +143,14 @@ void func_0600b940(unsigned short pad)
         acc.y = a.y << 4;
         acc.z = a.z << 4;
     }
+    /* this nearly doubles the speed in every step (31 / 16). Walking has 15 / 16, so ">> 5" was
+       probably meant */
     if (acc.x || acc.z || acc.y) {
         D_06074b74->vel.x = (D_06074b74->vel.x * 31 + acc.x) >> 4;
         D_06074b74->vel.y = (D_06074b74->vel.y * 31 + acc.y) >> 4;
         D_06074b74->vel.z = (D_06074b74->vel.z * 31 + acc.z) >> 4;
     }
+    /* the view goes slowly up and down */
     D_06065760 += 3;
     if (D_06065760 > 360)
         D_06065760 = 0;

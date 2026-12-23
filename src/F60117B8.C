@@ -10,7 +10,7 @@ extern char D_06074aae;
 extern void func_06011040(), func_06032150(), func_06015e74(), func_0603f444(), func_06042514(), func_0604bef4(), func_06013248(), func_0603fc5c(), func_06040248(), func_06040280(), func_0604073c(), func_06040950(), func_060409a8(), func_060075e4(), func_06012e4c(), func_0602f914(), func_060347f8(), func_06015fc0(), func_06034584(), func_0603495c(), func_0603ddc8(), func_0604bde8(), func_06035ed4(), func_06031ec4(), func_0602d5bc(), func_06031cdc(), func_0603db58(), func_0601d680(), func_06016de0(), func_06008f84(), func_06031c38(), func_0601143c(), func_06011168();
 #define REG(n) (*(volatile unsigned short *)(0x25f80000 + (n)))
 
-/* allow all interrupts */
+/* read and set the processor's status; used to allow all interrupts */
 static __inline__ int getsr(void)
 {
     int sr;
@@ -32,6 +32,7 @@ static __inline__ int *joypad(void)
     return 0;
 }
 
+/* set up the background screens */
 static __inline__ void screen(scr_t *s)
 {
     func_0603fc5c(1);
@@ -50,7 +51,7 @@ static __inline__ void screen(scr_t *s)
     func_060409a8(D_0605beea);
 }
 
-/* start the machine, then run menus, films and levels for ever */
+/* The main program: start the machine, then run the title screen and levels for ever. */
 void func_060117c8(void)
 {
     int demo = 0, again = 0, mode, f, r, c, fl;
@@ -58,6 +59,7 @@ void func_060117c8(void)
     scr_t s;
     game_t save;
 
+    /* fade out what the console was showing, clear the memory, and go black */
     func_06011040();
     func_060441e0(D_06065660, 0, D_060cf0f0 - D_06065660);
     D_06074cb1 = 1;
@@ -68,10 +70,12 @@ void func_060117c8(void)
     REG(0x114) = 0x101;
     REG(0x116) = 0x101;
     REG(0x118) = 0x101;
+    /* interrupts, the disc, then the control pads */
     func_06032150();
     func_06015e74();
     setsr(getsr() & 0xffffff0f);
     func_0604a4a4(0, 6, 2, D_060745d0, demo);
+    /* wait until there is a pad; it also tells the console's own settings */
     do {
         p = joypad();
     } while (!p);
@@ -83,6 +87,7 @@ void func_060117c8(void)
     screen(&s);
     func_060075e4();
     func_06012e4c();
+    /* sounds, texts and pictures that always stay in memory */
     f = func_06015f54("+INITLOAD.DAT");
     func_0602f914(f);
     func_060347f8(f);
@@ -96,11 +101,13 @@ void func_060117c8(void)
     REG(0x114) = 0;
     REG(0x116) = 0;
     REG(0x118) = 0;
+    /* picture on; find the saved games */
     func_06013248(1);
     func_06031ec4();
     D_0605bc28 = 0;
     mode = 0;
     func_0602d5bc();
+/* start again from the title screen. After "choose a level" the player keeps everything */
 menu:
     if (!again)
         func_06031cdc(&D_06074a40);
@@ -115,6 +122,7 @@ menu:
     func_06042514(0, 1, 0);
     screen(&s);
     func_0603db58();
+    /* one level after the other. "mode" is the picture to show while the next one loads */
     while (1) {
         save = D_06074a40;
         if (D_0605bc28 == -1)
@@ -122,6 +130,7 @@ menu:
         D_06074aae = D_0605bc28;
         f = func_0602d05c(D_0605bc28);
         D_06074c68 = func_0602d080(D_0605bc28);
+        /* load and play the level; r says why it ended (see func_0600ef5c) */
         r = func_0600ef5c(f, D_0605bc28, mode);
         D_060ce550 = 0;
         func_0601d680();
@@ -129,6 +138,7 @@ menu:
         func_06035ed4();
         func_06008f84(0, 0, 0);
         switch (r) {
+        /* done: go to the next level */
         case 100 ... 199:
             if (D_0605bc50 == 2)
                 D_0605bc50 = 0;
@@ -137,6 +147,8 @@ menu:
             D_06074a40.c74 -= 100;
             mode = func_0602d090();
             D_06074a40.c74 = 0;
+            /* the last level of an episode: start with nothing again but the runes. With all four
+               runes, go to the last level of the game */
             switch (D_06074aae) {
             case 8:
             case 14:
@@ -147,10 +159,12 @@ menu:
                     c = 32;
                 break;
             }
+            /* the hidden film was chosen in the menu */
             if (D_06074a0c) {
                 func_0601143c();
                 D_06074a0c = 0;
             }
+            /* start with 50 to 100 health */
             D_06074a40.flags |= fl;
             if (D_06074a40.hp > 100)
                 D_06074a40.hp = 100;
@@ -160,6 +174,7 @@ menu:
             func_06012e4c();
             D_0605bc28 = D_06074aae;
             continue;
+        /* choose a level */
         case 5:
             func_06011168();
             D_06074a40.c74 = D_0605bc28;
@@ -167,6 +182,7 @@ menu:
             D_06074a40.c74 = 0;
             again = 1;
             break;
+        /* back to the title screen */
         case 1:
             D_0605bc28 = 0;
             if (D_0605bc34)
@@ -176,6 +192,7 @@ menu:
             if (D_0605bc34)
                 D_06074aae = 0;
             break;
+        /* dead: the same level again, with everything as it was at its start */
         case 2:
             D_06074a40.c74 = D_06074aae;
             mode = func_0602d090();
@@ -185,6 +202,7 @@ menu:
             D_06074be0.s70 = 0;
             D_06074be0.s72 = 0;
             continue;
+        /* new game */
         case 3:
             D_0605bc28 = 1;
             D_06074aae = 0;
@@ -192,6 +210,7 @@ menu:
             mode = func_0602d090();
             D_06074a40.c74 = 0;
             break;
+        /* not used by the code we know: show another picture on the title screen */
         case 4:
             mode = demo ? 33 : 32;
             demo = !demo;

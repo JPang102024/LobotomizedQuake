@@ -153,7 +153,8 @@ static __inline__ void bitmap(int f)
 }
 
 /* The main loop of the game: load level "name", then play it until something ends it.
-   level 0 is the title screen, where a camera flies through a level. music is the track to load.
+   level 0 is the title screen, where a camera flies through a level. "music" is a wrong
+   name: it is the number of the picture to show while loading (func_0602d090).
    Returns what to do next: 1 = title screen, 2 = try this level again, 3 = new game,
    5 = choose a level, 100 to 199 = go to that level + 100. */
 int func_0600ef5c(char *name, int level, int music)
@@ -763,7 +764,7 @@ int func_0600ef5c(char *name, int level, int music)
                 if (D_0605bc4c)
                     D_0605bc4c--;
         }
-        /* draw less, or more, depending on the time that is left */
+        /* wait for the second processor to finish its walls */
         if (!cd)
             func_0601b484();
         /* moving textures and ripples on water */

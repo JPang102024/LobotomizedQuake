@@ -9,7 +9,7 @@ extern short D_0607e06c, D_0607f0c0, D_060b0a40[];
 extern info_t *D_060662cc, *D_0607e120[], *D_06074b74;
 extern void func_06013af0(), func_06013c94(), func_0601436c(), func_0600adec(), func_0602a7c4(), func_0601df64(), func_0601dd70(), func_0603eb6c();
 
-/* try the walls and floors of sector n */
+/* try the walls and floors of sector n, but only those that stop this kind of body */
 static __inline__ void walls(int n, info_t *i)
 {
     sect_t *s = &D_060745b8[n];
@@ -40,6 +40,7 @@ static __inline__ void unlink(info_t *i)
         p->next = i->next;
 }
 
+/* the sound and the drops of something that falls into water or comes out of it */
 static __inline__ void splash(info_t *i, int snd)
 {
     int n, v, r;
@@ -55,13 +56,20 @@ static __inline__ void splash(info_t *i, int snd)
     func_0603eb6c(i, i->sect, 1, i->radius >> 16);
 }
 
-/* move a out of everything it has run into; the result says what it touched */
+/* Move body a out of everything it has run into. First collect the sectors it touches, then try
+   their walls, the moving models and the other bodies in them, and last the floor and the ceiling.
+   Returns what it touched: 0x10000 ceiling, 0x20000 floor, 0x40000 wall, 0x80000 another body,
+   and in the low half the number of that wall or body.
+   a->s72 is the sector it stands on, -1 in the air. In a->flags: 16 in water, 32 walls do not stop
+   it, 0x4000 it bounces, 0x800000 it is on the ground. */
 int func_06014644(info_t *a)
 {
     short list[26];
     int count, wet, floor, ceil, hit, i, d, r;
     info_t *o;
 
+    /* nothing found yet: D_0607e110 = the sector it ends up in, D_0607e108 and D_0607e0f8 = floor and
+       its height, D_0607e104 and D_0607e10c = ceiling and its height */
     D_0607e0c8 = -3000 << 16;
     D_0607e110 = a->sect;
     D_0607e0fc = 0;
@@ -71,6 +79,7 @@ int func_06014644(info_t *a)
     D_0607e104 = 0;
     D_0607e06c = -1;
     floor = ceil = -1;
+    /* the sectors it is in or reaches into; the list grows while it is being read */
     list[0] = a->sect;
     count = 1;
     D_060662cc = 0;
@@ -89,6 +98,7 @@ int func_06014644(info_t *a)
     if (D_0607e110 == a->sect && D_060662c8 && D_0607e06c == -1)
         D_0607e06c = D_060662c8 - D_0607459c;
     D_0607f0c0 = -1;
+    /* the moving models, then the other bodies */
     hit = func_06013ec4(a);
     for (i = 0; i < count; i++) {
         for (o = D_0607e120[list[i]]; o; o = o->next) {
@@ -102,16 +112,20 @@ int func_06014644(info_t *a)
             i = 1;
         for (; i < count; i++)
             walls(list[i], a);
+        /* the floor. d is how deep it has sunk in */
         if (D_0607e0fc) {
             d = a->radius + D_0607e0f8 - a->pos.y;
+            /* the player floats 8 units above it, and stays on the ground when walking down stairs */
             if (a == D_06074b74) {
                 d += 0x80000;
                 if (d > 0 || (D_0607e0fc == 2 && a->s72 != -1 && d > (-4 << 16) && a->vel.y <= 0)) {
+                    /* go up a small step smoothly: one eighth of the way each time */
                     if (a->vel.y < (-1 << 16) || d <= 0xffff || D_0607e108->ny <= 14999 || D_0607f0c0 != -1)
                         a->pos.y += d;
                     else
                         a->pos.y += d >> 3;
                     floor = D_0607e108 - D_0607459c;
+                    /* landing: perhaps hurt, and tell the floor (it may be a lift or a switch) */
                     if (a->vel.y < 0) {
                         func_0600adec(-a->vel.y);
                         a->vel.y = 0;
@@ -135,16 +149,19 @@ int func_06014644(info_t *a)
                 a->s72 = -1;
         } else
             a->s72 = -1;
+        /* floors of lava (128), and holes with the sky under them (64) */
         if (a->s72 != -1 && (D_0607e108->flags & 128))
             a->flags |= 16;
         else if (a->s72 != -1 && (D_0607e108->flags & 64))
             a->flags |= 16;
         if (a->s72 == -1 && D_060662cc)
             a->s72 = -2;
+        /* the ceiling */
         if (D_0607e0cc) {
             int top = D_0607e10c - a->radius;
 
             if (a->pos.y > top) {
+                /* floor and ceiling both: squeezed. 30 harm if the ceiling is something that moves */
                 if (floor != -1) {
                     a->pos.y = (D_0607e10c + D_0607e0f8) >> 1;
                     if (D_0607e104->obj && a->f56 && D_0607e10c - D_0607e0f8 < a->radius + (a->radius >> 1))
@@ -158,6 +175,7 @@ int func_06014644(info_t *a)
                     func_0602a7c4(D_0607e104->obj, 3, 0, 0);
             }
         }
+        /* gone into another sector: change lists, and tell the sector if it was the player */
         if (D_0607e110 != a->sect) {
             unlink(a);
             a->next = D_0607e120[D_0607e110];
@@ -168,11 +186,13 @@ int func_06014644(info_t *a)
         }
         if (D_060745b8[a->sect].flags & 1)
             a->flags |= 16;
+        /* into or out of the water */
         if (!wet && (a->flags & 16))
             splash(a, D_060b0a40[0] + 3);
         else if (wet && !(a->flags & 16))
             splash(a, D_060b0a40[0] + 4);
     }
+    /* put the answer together */
     r = 0;
     if (floor != -1) {
         r = floor | 0x20000;

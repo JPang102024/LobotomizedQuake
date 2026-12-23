@@ -2,7 +2,7 @@ extern unsigned char D_06074a8a;
 extern char D_06074aae;
 extern int D_06074a40[];
 
-/* which music track goes with the current level? */
+/* which picture to show while the next level loads? D_06074a8a is that level, D_06074aae the last one */
 static __inline__ int track(void)
 {
     if (!((unsigned)D_06074a8a > 34)) {

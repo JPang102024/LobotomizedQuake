@@ -13,7 +13,8 @@ extern grid_t *D_0607458c;
 extern short *D_06074588;
 extern info_t *D_0607e120[], *D_06074b74;
 
-/* carry out the moves asked for this frame: points, grids, walls and the things inside */
+/* Carry out the moves that doors, lifts and platforms have asked for in this step. Each moving part of
+   the level has a list of corner points, walls and one floor that move with it. */
 void func_06014f00(void)
 {
     vec_t v;
@@ -29,12 +30,14 @@ void func_06014f00(void)
         m = &D_060745b4[i];
         if (!m->dy && !m->dx && !m->dz)
             continue;
+        /* its corner points */
         for (j = D_060745b4[i].v0; j <= D_060745b4[i].v1; j++)
             for (k = D_060745ac[j].first; k < D_060745ac[j].n + D_060745ac[j].first; k++) {
                 D_060745a0[k].b += m->dy;
                 D_060745a0[k].a += m->dx;
                 D_060745a0[k].c += m->dz;
             }
+        /* its walls: also the grids they are drawn with, and how far they are from the middle of the level */
         for (j = D_060745b4[i].first; j <= D_060745b4[i].last; j++) {
             n = D_06074588[j];
             w = &D_0607459c[n];
@@ -55,6 +58,7 @@ void func_06014f00(void)
                 w->d = -func_060177b8(&v, &w->nx);
             }
         }
+        /* everything that stands on it goes along */
         t = D_060745b4[i].sect;
         if (t != -1) {
             for (o = D_0607e120[t]; o; o = o->next)
@@ -69,6 +73,7 @@ void func_06014f00(void)
                 D_06074b74->pos.z += m->dz << 16;
             }
         }
+        /* done */
         m->dy = 0;
         m->dx = 0;
         m->dz = 0;

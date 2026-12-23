@@ -33,7 +33,11 @@ static __inline__ view_t *pick(void)
     return best;
 }
 
-/* draw everything the player can see */
+/* Draw everything the player can see. The level is made of sectors (rooms and pieces of rooms) that are
+   joined by openings. Starting with the sector the player is in, it follows the openings that are on
+   the screen, puts the sectors it finds in order, and draws them from the back to the front.
+   D_060a1f90 has one record for each sector: which part of the screen it covers (x0, y0, x1, y1).
+   D_060a0190 is the list of the ones that can be seen. The two processors share the drawing. */
 void func_0601ad7c(void *m)
 {
     short r[4];
@@ -42,6 +46,7 @@ void func_0601ad7c(void *m)
     info_t *o;
     int i, n, t, k, fix, done;
 
+    /* work out where the lights are, as seen by the player */
     func_0603dbe8();
     D_06063d7c++;
     D_060a0180 = 160;
@@ -57,6 +62,7 @@ void func_0601ad7c(void *m)
     D_060a1134 = m;
     D_060b09f4 = 0;
     D_06069254 = 0x7fffffff;
+    /* the player's own sector covers the whole screen */
     D_060a1f90[D_06074b74->sect].x0 = -160;
     D_060a1f90[D_06074b74->sect].y0 = -110;
     D_060a1f90[D_06074b74->sect].x1 = 160;
@@ -65,6 +71,7 @@ void func_0601ad7c(void *m)
     D_060a1788 = 1;
     D_060a0190[0] = &D_060a1f90[D_06074b74->sect];
     func_0601a564(D_06074b74->sect, m);
+    /* look through the openings; again for sectors that turned out to cover more of the screen */
     do {
         done = 1;
         for (i = 0; i < D_060a1788; i++) {
@@ -81,6 +88,7 @@ void func_0601ad7c(void *m)
         if (D_060745b8[D_060a0190[i] - D_060a1f90].flags & 2)
             fix = 1;
     }
+    /* which sectors must come before which others? */
     for (i = 0; i < D_060a1788; i++) {
         D_060a0190[i]->num = 0;
         D_060a0190[i]->left = 0;
@@ -91,6 +99,7 @@ void func_0601ad7c(void *m)
         if (!D_060a0190[i]->left)
             a[n++] = D_060a0190[i];
     }
+    /* rain (level 28, or the cheat): from ceilings that show the sky, one in eight sectors each time */
     if (D_0605bc28 == 28 || (D_06074a40[7] & 0x100)) {
         for (i = 0; i < D_060a1788; i++) {
             if (D_0607459c[D_060745b8[D_060a0190[i] - D_060a1f90].last].flags & 64) {
@@ -102,15 +111,18 @@ void func_0601ad7c(void *m)
             }
         }
     }
+    /* put them in order: always take one that has nothing left in front of it */
     func_0601ab30(a, n, fix);
     D_060a1780 = 0;
     while (D_060a1780 < D_060a1788) {
         int first = 0;
 
+        /* they go round in a circle: take the best one */
         if (n <= 0) {
             a[n++] = pick();
         }
         D_060847d0[D_060a1780++] = a[first];
+        /* have the solid models in it worked on in the meantime */
         if (D_0605bc38) {
             for (o = D_0607e120[a[first] - D_060a1f90]; o; o = o->next) {
                 if ((o->flags & 0x02000080) == 0x02000000)
@@ -128,10 +140,13 @@ void func_0601ad7c(void *m)
         func_0601ab30(a, n, fix);
     }
     D_060a1788 = D_060a1780;
+    /* turn the list round */
     for (i = 0; i < D_060a1780; i++) {
         D_060a0190[i] = D_060847d0[D_060a1780 - i - 1];
         D_060a0190[i]->flags = 0;
     }
+    /* share the work: the far sectors are done here, and the walls of the nearest D_06063d88 by the
+       other processor. func_0601b484 changes that number when one has to wait for the other */
     k = (D_060a1788 - D_06063d8c) >> 1;
     D_06063d88 += k;
     D_06063d8c = D_060a1788;
@@ -140,7 +155,9 @@ void func_0601ad7c(void *m)
     if (D_06063d88 > D_060a1788 - 1)
         D_06063d88 = D_060a1788 - 1;
     D_060a178c = D_06063d88;
+    /* start the second processor (this address wakes it) */
     *(volatile unsigned short *)0x21000000 = 0xffff;
+    /* the far sectors: walls, things, particles */
     for (i = D_060a1788 - 1; i > D_060a178c; i--) {
         r[0] = D_060a0190[i]->x0 + 160;
         r[1] = D_060a0190[i]->y0 + 120;
@@ -151,6 +168,7 @@ void func_0601ad7c(void *m)
         func_0601c9f8(D_06074b74, m, D_060a0190[i] - D_060a1f90);
         func_0603e33c(D_060a0190[i] - D_060a1f90, m);
     }
+    /* the near ones: only things and particles; the walls are put in between them later */
     t = func_06035e30() - 1;
     for (; i >= 0; i--) {
         k = func_06035e30();

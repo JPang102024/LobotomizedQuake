@@ -3,14 +3,17 @@ extern short D_06069252, D_06069250, D_0606924e, D_0606924c, D_060a0180, D_06084
 extern void func_0601a7b4(), func_06018378();
 #define FTCSR (*(volatile char *)0xfffffe11)
 
-/* adapt the drawing load to the time left in the frame, then finish the clip window */
+/* Wait until the second processor has drawn its walls, and share the work better next time. Then put the
+   walls and things together, and note which part of the screen was used. */
 void func_0601b484(void)
 {
     int i;
 
+    /* i counts how long it had to wait */
     for (i = 0; !(FTCSR & 128); i++)
         ;
     FTCSR = 0;
+    /* waited long: give the other processor one sector less, else one more */
     if (i > 100)
         if (D_06063d88 > 0)
             D_06063d88--;
@@ -18,6 +21,7 @@ void func_0601b484(void)
         D_06063d88++;
     func_0601a7b4();
     func_06018378();
+    /* the part of the screen that was drawn, not larger than the screen */
     if (D_06069252 < D_060a0180)
         D_060a0180 = D_06069252;
     if (D_06069250 < D_060847c0)
