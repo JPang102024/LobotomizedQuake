@@ -1,0 +1,10 @@
+OBJ/
+build/TMP/
+build/*.BAT
+build/QUAKE.OUT
+build/QUAKE.BIN
+# derived from the copyrighted game -- never publish:
+QUAKE_0.BIN
+asm/
+asm.zip
+quake0_codemap.txt
