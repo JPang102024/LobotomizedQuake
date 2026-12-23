@@ -13,7 +13,7 @@ static __inline__ int busy(void)
     return 1;
 }
 
-/* is the fire button held down? */
+/* not zero while the fire button is up (buttons read 0 while down) */
 static __inline__ unsigned short fire(void)
 {
     return D_06074856 & D_06061be0[D_06061bf0[0]];

@@ -44,7 +44,10 @@ extern char D_0602dd70[], D_0602dd8c[], D_0602dda4[], D_0602ddbc[], D_0602ddd4[]
 extern char D_0602de50[], D_0602de60[], D_0602de70[], D_0602de90[], D_0602deb0[], D_0602dec0[], D_0602ded4[], D_0602dee8[], D_0602defc[];
 extern char D_0602df0c[], D_0602df38[], D_0602df70[], D_0602df88[], D_0602df90[], D_0602dfbc[], D_0602dfc0[], D_0602dfc4[], D_0602dfc8[];
 
+/* was button b pressed since the last picture? (buttons read 0 while down) */
 #define PRESSED(b) (!(D_06074856 & (b)) && (D_0605bc2c & (b)))
+/* the console's own settings chip: busy flag, registers, and its four saved bytes
+   with the stereo bit put in */
 #define SF (*(volatile unsigned char *)0x20100063)
 #define IREG(n) (*(volatile unsigned char *)(0x20100001 + (n) * 2))
 #define SMEM ((unsigned)(D_06074cb4 & ~0x200) | (D_060647a8[3][4].value ? 0 : 0x200))
@@ -54,6 +57,7 @@ static __inline__ void poke(volatile unsigned char *p, unsigned char v)
     *p = v;
 }
 
+/* may line v of page "item" be chosen now? "Save" only between levels, "load" only if there is a save */
 static __inline__ int allowed(int item, int v)
 {
     if (item == 4 && v == 2)
@@ -75,6 +79,7 @@ static __inline__ int allowed(int item, int v)
     return 1;
 }
 
+/* close the menu and put every page back in order */
 static __inline__ void reset(void)
 {
     int i;
@@ -92,6 +97,7 @@ static __inline__ void reset(void)
     }
 }
 
+/* ask the player a yes/no question; ask(0) takes it away */
 static __inline__ void ask(char *msg)
 {
     if (msg) {
@@ -106,6 +112,7 @@ static __inline__ void ask(char *msg)
     }
 }
 
+/* turn a setting on or off; returns the new state */
 static __inline__ int toggle(int bit)
 {
     if (bit == 0)
@@ -117,6 +124,7 @@ static __inline__ int toggle(int bit)
     return D_06074a40.items & bit;
 }
 
+/* load saved game i; returns what the level loop must do (0 = that slot is empty) */
 static __inline__ int load(int i)
 {
     if (func_060317d4(i)) {
@@ -126,6 +134,7 @@ static __inline__ int load(int i)
     return 0;
 }
 
+/* save the game in slot i, with the secrets found in this level */
 static __inline__ void save(int i)
 {
     D_06074a40.done[D_06074a40.level] = ((D_06074a37 & 15) << 4) | (D_06074b33 & 15);
@@ -133,7 +142,11 @@ static __inline__ void save(int i)
     func_0602d470();
 }
 
-/* one frame of the pause menu: input, then drawing; returns what the game must do next */
+/* One picture of the pause menu: cheats, then buttons, then drawing.
+   D_060647e4 is the page: 0 = main, 1 = load, 2 = save, 3 = options, 4 = buttons.
+   D_060c3130 holds the chosen line of each page. D_060647ec = a yes/no question is up,
+   D_060647f0 = its answer.
+   Returns what the game must do next (see func_0600ef5c), or 0 to stay in the menu. */
 int func_0602dfcc(void)
 {
     char c[2], num[4];
@@ -148,11 +161,15 @@ int func_0602dfcc(void)
     func_06016de0();
     act = 0;
     func_0602d1bc();
+    /* Cheats. func_0602d1bc watches for the secret button presses and puts a number in
+       D_06064260. They work on the options page, and the chosen line decides which set is used. */
     if (D_06064260) {
         if (D_060647e4 == 3) {
             switch (cur) {
+            /* line "Customize controls" */
             case 0:
                 switch (D_06064260) {
+                /* Jevons-Control: another way to steer, only with an analog pad */
                 case 1:
                     D_0605becc = !D_0605becc;
                     if (!D_0607489a)
@@ -162,6 +179,7 @@ int func_0602dfcc(void)
                     else
                         func_060091c0(D_0602dcf8);
                     break;
+                /* Paul Mode: writes "Paulmode" on the screen */
                 case 2:
                     D_0605bc50 = !D_0605bc50;
                     if (D_0605bc50)
@@ -169,6 +187,7 @@ int func_0602dfcc(void)
                     else
                         func_060091c0(D_0602dd20);
                     break;
+                /* all weapons, full ammo */
                 case 3:
                     D_0605bc58 |= 3;
                     D_06074a40.flags |= 0xfc00;
@@ -181,16 +200,19 @@ int func_0602dfcc(void)
                     func_060344f0(6);
                     func_060091c0(D_0602dd30);
                     break;
+                /* full health */
                 case 4:
                     D_06074a40.hp = 100;
                     func_060091c0(D_0602dd44);
                     break;
+                /* all four runes, but only when standing in one place in level 8 */
                 case 5:
                     if (D_06074a40.level == 8 && D_06074b74->sect == 9) {
                         D_06074a40.flags |= 0xf0000;
                         func_060091c0(D_0602dd50);
                     }
                     break;
+                /* see the map */
                 case 6:
                     if ((D_06074a28 = !D_06074a28))
                         func_060091c0(D_0602dd60);
@@ -199,18 +221,22 @@ int func_0602dfcc(void)
                     break;
                 }
                 break;
+            /* line "Reset to Defaults" */
             case 1:
                 switch (D_06064260) {
+                /* choose a level: needs all four runes, or standing in one of two places */
                 case 1:
                     if ((D_06074a40.flags & 0xf0000) == 0xf0000 || (D_06074a40.level == 1 && D_06074b74->sect == 26) ||
                         (D_06074a40.level == 32 && D_06074b74->sect == 26))
                         result = 5;
                     break;
+                /* start the level again */
                 case 2:
                     result = 2;
                     break;
                 }
                 break;
+            /* line "Music Volume": how hard the game is (normal, easy, hard) */
             case 2:
                 switch (D_06064260) {
                 case 1:
@@ -227,6 +253,7 @@ int func_0602dfcc(void)
                     break;
                 }
                 break;
+            /* line "Stereo": hidden ways out, each only in one place in one level */
             case 4:
                 switch (D_06064260) {
                 case 1:
@@ -252,12 +279,14 @@ int func_0602dfcc(void)
                         func_0600d0e0(34);
                     }
                     break;
+                /* rain */
                 case 5:
                     if (toggle(0x100))
                         func_060091c0(D_0602ddec);
                     else
                         func_060091c0(D_0602de04);
                     break;
+                /* "the good stuff": also changes the music of some levels */
                 case 20:
                     if (D_06074a40.items & 0x400) {
                         func_060091c0(D_0602de18);
@@ -269,8 +298,10 @@ int func_0602dfcc(void)
                     break;
                 }
                 break;
+            /* line "Lookspring" */
             case 6:
                 switch (D_06064260) {
+                /* Zero-G: swim through the air */
                 case 1:
                     if (toggle(16))
                         func_060091c0(D_0602de50);
@@ -279,20 +310,24 @@ int func_0602dfcc(void)
                     break;
                 }
                 break;
+            /* line "Auto targeting" */
             case 8:
                 switch (D_06064260) {
+                /* the player's weapons fire what monsters fire */
                 case 1:
                     if (toggle(2))
                         func_060091c0(D_0602de70);
                     else
                         func_060091c0(D_0602de90);
                     break;
+                /* nails leave a trail */
                 case 2:
                     if (toggle(32))
                         func_060091c0(D_0602deb0);
                     else
                         func_060091c0(D_0602dec0);
                     break;
+                /* cluster bombs */
                 case 3:
                     if (toggle(128))
                         func_060091c0(D_0602ded4);
@@ -308,6 +343,7 @@ int func_0602dfcc(void)
         }
         D_06064260 = 0;
     }
+    /* the moving marker next to the chosen line, and the blinking arrow */
     while ((unsigned)D_060c3144 <= (unsigned)D_06057394) {
         D_060c3144 += 6;
         if (++D_060c3150 > 5)
@@ -317,6 +353,7 @@ int func_0602dfcc(void)
         D_060c35e0 += 15;
         D_060647e8 = !D_060647e8;
     }
+    /* down and up: move to another line */
     if (!D_060647ec && PRESSED(0x2000)) {
         func_0601df28(0, D_060b0a40[4]);
         D_060647e8 = 1;
@@ -325,6 +362,7 @@ int func_0602dfcc(void)
         func_0601df28(0, D_060b0a40[4]);
         D_060647e8 = 1;
         func_0602d7a4(-1);
+    /* buttons page: the pressed button and the one on the chosen line change places */
     } else if (D_060647e4 == 4 && (~D_06074856 & D_0605bc2c & 0x7f8)) {
         int i, j;
 
@@ -343,6 +381,7 @@ int func_0602dfcc(void)
                 act = 1;
             }
         }
+    /* B: take the question away, or go back a page */
     } else if (PRESSED(0x100)) {
         if (D_060647e4 || D_060647ec)
             func_0601df28(0, D_060b0a40[4] + 1);
@@ -360,11 +399,13 @@ int func_0602dfcc(void)
                 break;
             }
         }
+    /* A or C: choose this line */
     } else if (PRESSED(0x200) || PRESSED(0x400)) {
         act = 1;
         switch (D_060647e4) {
         case 0:
             switch (cur) {
+            /* new game */
             case 0:
                 if (D_06074a40.level == 0 || D_060647ec) {
                     if (D_06074a40.level == 0 || D_060647f0) {
@@ -375,17 +416,21 @@ int func_0602dfcc(void)
                 } else
                     ask(D_0602df0c);
                 break;
+            /* load */
             case 1:
                 D_060647e4 = 1;
                 func_0602d470();
                 break;
+            /* save */
             case 2:
                 D_060647e4 = 2;
                 func_0602d470();
                 break;
+            /* options */
             case 3:
                 D_060647e4 = 3;
                 break;
+            /* the hidden film; only offered between levels to players who have unlocked it */
             case 4:
                 if (D_060647ec) {
                     if (D_060647f0)
@@ -394,6 +439,7 @@ int func_0602dfcc(void)
                 } else
                     ask(D_0602df38);
                 break;
+            /* quit; asks one of eight rude questions */
             case 5:
                 if (D_060647ec) {
                     if (D_060647f0) {
@@ -409,9 +455,11 @@ int func_0602dfcc(void)
                 break;
             }
             break;
+        /* load page */
         case 1:
             result = load(cur);
             break;
+        /* save page: ask first if the slot is used */
         case 2:
             if (!func_060317d4(cur) || D_060647ec) {
                 if (!func_060317d4(cur) || D_060647f0)
@@ -420,11 +468,13 @@ int func_0602dfcc(void)
             } else
                 ask(D_0602df70);
             break;
+        /* options page: type 2 is an on/off line */
         case 3:
             if (D_060647a8[D_060647e4][cur].type == 2) {
                 D_060647a8[D_060647e4][cur].value = !D_060647a8[D_060647e4][cur].value;
                 if (D_060647e4 == 3) {
                     switch (cur) {
+                    /* stereo: also store it in the console's settings (command 23) */
                     case 4:
                         while (SF & 1)
                             ;
@@ -461,6 +511,7 @@ int func_0602dfcc(void)
                         while (SF & 1)
                             ;
                         break;
+                    /* auto targeting */
                     case 8:
                         D_06063d90 = D_060647a8[D_060647e4][cur].value;
                         break;
@@ -468,9 +519,11 @@ int func_0602dfcc(void)
                 }
             } else {
                 switch (cur) {
+                /* to the buttons page */
                 case 0:
                     D_060647e4 = 4;
                     break;
+                /* back to the normal settings */
                 case 1:
                     func_0602d5bc();
                     break;
@@ -484,6 +537,7 @@ int func_0602dfcc(void)
             act = 0;
             break;
         }
+    /* left and right: move a volume slider, or change yes to no */
     } else if (PRESSED(0x4000) || PRESSED(0x8000)) {
         act = 0;
         if (D_060647a8[D_060647e4][cur].type == 3) {
@@ -514,9 +568,11 @@ int func_0602dfcc(void)
             func_0601df28(0, D_060b0a40[4] + 2);
         }
     }
+    /* a sound for a choice that did something */
     if (act)
         func_0601df28(0, D_060b0a40[4] + D_0606464c[type]);
 
+    /* from here on: draw. First the dark box, then the title of the page */
     func_060357c8(235, 0x8465, D_060647f4, 0);
     switch (D_060647e4) {
     case 1: case 2:
@@ -529,12 +585,14 @@ int func_0602dfcc(void)
         col = 0;
         break;
     }
+    /* the word at the top of the main and options pages */
     if (!col) {
         c[0] = 133;
         func_0603d618(-144, -112, c, 0, 64);
     }
     c[0] = D_060647a8_14[D_060647e4] + 48;
     func_0603d618(D_060647d0[D_060647e4] - 160, -112, c, 0, 64);
+    /* headings of the save and buttons pages */
     y = -83;
     switch (col) {
     case 1:
@@ -548,11 +606,13 @@ int func_0602dfcc(void)
         y = -67;
         break;
     }
+    /* the lines, one by one */
     for (i = 0; i < D_06064794[D_060647e4] + 1; i++) {
         if (!allowed(D_060647e4, i))
             continue;
         text = D_060647a8[D_060647e4][i].text;
         has = text != 0;
+        /* mark the chosen line */
         if (D_060c3130[D_060647e4] == i) {
             if (has) {
                 if (D_060647e8) {
@@ -570,6 +630,7 @@ int func_0602dfcc(void)
                         break;
                     }
                 }
+            /* the main page has pictures for its lines, not text; its marker has six pictures */
             } else {
                 c[0] = D_060c3150 + 151;
                 func_0603d618(-105, y + 2, c, 0, has);
@@ -579,6 +640,7 @@ int func_0602dfcc(void)
             if (col) {
                 func_060121a4(-144, y, 1, text);
                 switch (col) {
+                /* saved games: kills and secrets, found / total */
                 case 1:
                     if (text != D_060646a4) {
                         short *s = (short *)D_060647a8[D_060647e4][i].value;
@@ -595,6 +657,7 @@ int func_0602dfcc(void)
                         func_060121a4(143 - func_0601259c(col, num), y, col, num);
                     }
                     break;
+                /* which button does this now */
                 case 2:
                     func_060121a4(-8, y, 1, D_06064714[D_06061bf0[i]]);
                     break;
@@ -606,6 +669,7 @@ int func_0602dfcc(void)
             c[0] = D_060647a8[D_060647e4][i].value + 48;
             func_0603d618(-84, y, c, 0, has);
         }
+        /* on or off, or the volume slider */
         switch (D_060647a8[D_060647e4][i].type) {
         case 2:
             if (D_060647a8[D_060647e4][i].value)

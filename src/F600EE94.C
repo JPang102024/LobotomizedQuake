@@ -54,10 +54,12 @@ extern void func_0604c0b8(), func_06009dc0(), func_0600cd3c(), func_060121a4(), 
 extern void func_0602d630(), func_0603d3dc(), func_06036058(), func_06016cb4(), func_0603616c();
 extern void func_06016844();
 
+/* was button b pressed since the last picture? (buttons read 0 while down) */
 #define PRESSED(b) (!(D_06074856 & (b)) && (D_0605bc2c & (b)))
 
 static const int counts[7] = { 1, 1, 1, 1, 8, 40, -1 };
 
+/* add to one colour of the screen tint, unless it would go out of range */
 static __inline__ int shift(int *v, int dx, int dy, int dz)
 {
     int x, y, z;
@@ -77,6 +79,7 @@ static __inline__ int shift(int *v, int dx, int dy, int dz)
     return 1;
 }
 
+/* start fading the picture in from black */
 static __inline__ void fade_in(int step, int fade)
 {
     D_06074b64 = 4;
@@ -88,6 +91,7 @@ static __inline__ void fade_in(int step, int fade)
         D_0606588c = 0;
 }
 
+/* let the player control the game, unless dead or busy */
 static __inline__ void idle(int busy)
 {
     D_06065834 = D_06065830 == 0 && busy == 0;
@@ -98,6 +102,7 @@ static __inline__ void move(mat_t *m, int x, int y, int z)
     func_0604c0c0(m, x, y, z);
 }
 
+/* see through the eyes of e */
 static __inline__ void look(ent_t *e)
 {
     info_t *o = e->info;
@@ -109,6 +114,7 @@ static __inline__ void look(ent_t *e)
     }
 }
 
+/* set up the background screens */
 static __inline__ void screen(void)
 {
     scl_t scl, *s = &scl;
@@ -129,6 +135,7 @@ static __inline__ void screen(void)
     func_060409a8(D_0605beea);
 }
 
+/* load a 256 KB picture from file f into video memory for a background screen */
 static __inline__ void bitmap(int f)
 {
     cfg_t cfg;
@@ -145,7 +152,10 @@ static __inline__ void bitmap(int f)
     func_06040a2c(4, &cfg);
 }
 
-/* load level "name" and play it; returns what to do next */
+/* The main loop of the game: load level "name", then play it until something ends it.
+   level 0 is the title screen, where a camera flies through a level. music is the track to load.
+   Returns what to do next: 1 = title screen, 2 = try this level again, 3 = new game,
+   5 = choose a level, 100 to 199 = go to that level + 100. */
 int func_0600ef5c(char *name, int level, int music)
 {
     rect_t r;
@@ -154,6 +164,7 @@ int func_0600ef5c(char *name, int level, int music)
     int snd, tics, dt, x, lim, slow, yaw, pitch, n, respawn, state, slot, pause, nopad;
     int cd, zero;
 
+    /* the whole screen, 320 x 240 */
     r.x0 = 0;
     r.y0 = 0;
     r.x1 = 319;
@@ -169,6 +180,7 @@ int func_0600ef5c(char *name, int level, int music)
         D_06057380 = 1;
     else
         D_06057380 = 0;
+    /* blank the screen and get the hardware ready */
     D_0605bc54 = 0;
     func_06016270();
     func_0601d844();
@@ -184,6 +196,7 @@ int func_0600ef5c(char *name, int level, int music)
     func_0604bde8(0, 1, 0);
     func_0603495c(1448, 200, 1224, 240, 0x8000);
     func_0603ddc8(0xfffe);
+    /* draw three empty pictures, so nothing old is left in either frame buffer */
     {
         int i;
 
@@ -194,11 +207,13 @@ int func_0600ef5c(char *name, int level, int music)
             func_0603de80();
         }
     }
+    /* fonts, picture memory and the matrix stack */
     slot = func_06011e20(4, 7);
     slot = func_06016878(slot, counts);
     func_0604c07c(&mat, 4, stack);
     func_0604c088(&mat);
     func_0602d554();
+    /* forget the messages and counters of the last level */
     D_06074ab0[0] = 0;
     D_06065890[0][0] = 0;
     D_06065890[1][0] = 0;
@@ -219,15 +234,18 @@ int func_0600ef5c(char *name, int level, int music)
     func_0601cc48();
     func_0604131c(1, 0, 1, 0xfffffff, 0, 0, 0, 0);
     func_06008f84(0, 0, 0);
+    /* work out the total size of the three files, for the loading progress */
     if (level)
         func_060162c4(1);
     func_060162f4(func_0602d1ac(music));
     func_060162f4("+STATIC.DAT");
     func_060162f4(name);
+    /* file 1: the picture shown while loading */
     f = func_06015f54(func_0602d1ac(music));
     func_0600c584(f);
     func_06013248(1);
     func_06015fc0(f);
+    /* file 2: what every level uses: font, sounds, weapon pictures */
     f = func_06015f54("+STATIC.DAT");
     slot = func_0603d4a0(f, slot);
     bitmap(f);
@@ -236,6 +254,7 @@ int func_0600ef5c(char *name, int level, int music)
     pics = func_0601764c(f);
     func_0601d07c(f);
     func_06015fc0(f);
+    /* file 3: the level itself */
     g = func_06015f54(name);
     func_060361e8(g);
     func_06017680(g);
@@ -248,6 +267,7 @@ int func_0600ef5c(char *name, int level, int music)
     func_0601cf9c(g, pics);
     func_06015fc0(g);
     func_0601634c();
+    /* choose a light for the special sectors (under water, slime, lava) */
     {
         int i;
 
@@ -264,12 +284,14 @@ int func_0600ef5c(char *name, int level, int music)
     }
     func_0601a9c4(func_0601a978);
     func_060132c8(1);
+    /* go black, and stay black until the level is ready */
     func_06008f84(-255, -255, -255);
     func_060348a8(240, 0);
     func_0602c8b0();
     func_060157ac();
     func_060166f8();
     func_060132e8();
+    /* clear everything that belongs to one play of the level */
     D_0605bf0c = func_0602d06c(level);
     D_06074a28 = 0;
     tics = 0;
@@ -279,6 +301,7 @@ int func_0600ef5c(char *name, int level, int music)
     D_06065880 = tics;
     D_06065884 = tics;
     func_06007540();
+    /* start the music */
     if (D_0605bc30 && level == 3)
         func_0601df3c(35);
     else
@@ -291,6 +314,7 @@ int func_0600ef5c(char *name, int level, int music)
     D_06074c5c = 0;
     D_06074b34 = 0;
     D_06074bdc = 0;
+    /* fade in, then put the monsters and items in their places */
     D_06065834 = D_06065830 == 0 && D_06074b60 == 0;
     fade_in(15, 1);
     D_06074a2c = 0;
@@ -300,13 +324,16 @@ int func_0600ef5c(char *name, int level, int music)
     func_0602abd8();
     func_0600ea2c();
     func_0600eaf8();
+    /* the level clock: steps left in this second, seconds, minutes */
     D_06074bd4 = 30;
     D_06074bcc = 0;
     D_06074a04 = 0;
     func_0602bdec();
+    /* no start position in the level? then make a player anyway */
     if (!D_06074a2c)
         D_06074a2c = func_0601e514(0, 0);
     look(D_06074a2c);
+    /* title screen: "leave" at once, which starts the flying camera */
     if (!D_0605bc28) {
         D_06074b44 = 1;
         func_0600d0e0(1);
@@ -316,6 +343,7 @@ int func_0600ef5c(char *name, int level, int music)
         D_06064948 = 1;
     else
         D_06064948 = 0;
+    /* the end of the game, with the rolling credits */
     if (D_0605bc34) {
         D_0605bc34 = 0;
         state = 4;
@@ -331,6 +359,7 @@ int func_0600ef5c(char *name, int level, int music)
     func_060180dc();
     D_0605bc58 = 0;
     D_0606596c = 0;
+    /* start the clocks and the view */
     slow = 0;
     dt = 0;
     x = 0;
@@ -345,6 +374,7 @@ int func_0600ef5c(char *name, int level, int music)
     D_060ce5e0 |= 0x80;
     D_060ce66c |= 1;
     func_06041518(4, 0);
+    /* things carried over from the last level: six doors or switches to set off once */
     if (D_06074a40.items & 0x1000) {
         D_06074a40.items &= ~0x1000;
         {
@@ -354,6 +384,7 @@ int func_0600ef5c(char *name, int level, int music)
                 func_060375b0(12, i + 11000, 0);
         }
         }
+    /* on the start map, show the four runes already won */
     if (level == 1) {
         if (D_06074a40.flags & 0x10000)
             func_060375b0(12, 5001, 0);
@@ -372,6 +403,7 @@ int func_0600ef5c(char *name, int level, int music)
     {
     fake_t e;
 
+    /* easy game: start with some armour */
     if ((D_06074a40.items & 4) && (unsigned)D_0605bc28 > 1 && !D_0605bc34) {
         e.kind = 88;
         func_0600d9e8(&e);
@@ -379,15 +411,20 @@ int func_0600ef5c(char *name, int level, int music)
     for (;;) {
         int ta[6], tb[6];
 
+        /* --- from here on, once for every picture --- */
         D_06074c54++;
         if (D_06074c54 & 1)
             D_06074c58 = (D_06074c58 << 1) | (D_06074c58 < 0);
         D_0605738c = 0;
+        /* after a long delay, catch up by 8 screen refreshes at most */
         if (dt > 8)
             dt = 8;
+        /* title screen: the camera flight takes turns with full-screen pictures */
         if (!D_0605bc28) {
+            /* cd counts down how long a picture stays up */
             if (cd) {
                 cd--;
+                /* nearly over: start fading out */
                 if (cd == 1) {
                     if (state == 1)
                         func_060090c8(10, 0);
@@ -402,6 +439,7 @@ int func_0600ef5c(char *name, int level, int music)
                     else
                         func_060090c8(10, 0);
                 }
+                /* faded out: go on to the next picture */
                 if (!cd && D_06074b64 == 3) {
                     switch (state) {
                     case 0:
@@ -442,6 +480,7 @@ int func_0600ef5c(char *name, int level, int music)
                     }
                 } else if (!cd)
                     cd = 1;
+                /* hidden sound test: on this picture, hold R and press L, X, Y, Z, B or C */
                 else if (state == 3) {
                     if (!(D_06074856 & 0x80)) {
                         if (PRESSED(8))
@@ -463,6 +502,7 @@ int func_0600ef5c(char *name, int level, int music)
                     }
                 }
             }
+            /* the camera has flown all the way round: back to the pictures */
             if (respawn && D_06074b64 == 3) {
                 respawn = 0;
                 D_06065950 = respawn;
@@ -474,10 +514,12 @@ int func_0600ef5c(char *name, int level, int music)
                 cd = 130;
             }
         }
+        /* build the view matrix: roll, pitch, yaw, then the player's position */
         func_0604c0a0(&mat);
         func_0604c2c4(&mat, D_06074c80[2]);
         func_0604c11a(&mat, D_06074c80[1]);
         func_0604c1f4(&mat, D_06074c80[0]);
+        /* an explosion near by shakes the view */
         if (D_0606596c) {
             D_06074b74->pos.x += func_0604c584() % (unsigned)(D_0606596c << 15) - (D_0606596c << 14);
             D_06074b74->pos.y += func_0604c584() % (unsigned)(D_0606596c << 15) - (D_0606596c << 14);
@@ -485,6 +527,7 @@ int func_0600ef5c(char *name, int level, int music)
             D_0606596c--;
         }
         func_0604c0c0(&mat, -D_06074b74->pos.x, -D_06074b74->pos.y + D_0605beb8, -D_06074b74->pos.z);
+        /* draw the world */
         func_06034b44();
         func_06035680();
         func_060355c0(&r);
@@ -492,13 +535,17 @@ int func_0600ef5c(char *name, int level, int music)
         if (!cd)
             func_0601ad7c(mat.cur);
         func_060355c0(&r);
+        /* move everything, unless the menu is open */
         if (!D_060c314c) {
+            /* the player moves once for every screen refresh (60 a second) */
             func_0600be3c(x, dt);
             D_06074b74->f32 = (ent_t *)D_06074c80[0];
             if (tics > 8)
                 tics = 8;
             n = tics;
+            /* the rest of the world moves once for every two (30 a second) */
             while (tics > 1) {
+                /* sky, monsters and objects, particles, screen colour, view height */
                 func_06036034();
                 func_06037530();
                 func_0603e44c();
@@ -509,7 +556,9 @@ int func_0600ef5c(char *name, int level, int music)
                     D_06065888--;
                 if (D_06074bd8)
                     D_06074bd8--;
+                /* the level is over, or this is the title screen: the camera flies along its path */
                 if (D_06074a40.next && !D_0606587c) {
+                    /* faded out: show the totals and jump to the next camera */
                     if (D_06074a08 && D_06074b64 == 3 && !respawn && !cd && !D_06074ca4) {
                         D_06074b60 = 1;
                         if (D_0605bc28) {
@@ -525,12 +574,14 @@ int func_0600ef5c(char *name, int level, int music)
                         }
                         fade_in(12, 1);
                     }
+                    /* change to another camera after 8 seconds */
                     if (D_06074bc0 > 1 && D_06074b64 == 0) {
                         if (D_06074bc4)
                             D_06074bc4--;
                         else
                             func_060090c8(12, 1);
                     }
+                    /* title screen */
                     if (!D_0605bc28) {
                         int k;
 
@@ -538,6 +589,7 @@ int func_0600ef5c(char *name, int level, int music)
                             func_06009d00("Press \"START\" to begin");
                             D_06074bd8 = 180;
                         }
+                        /* a full circle done? then the pictures come next */
                         k = *(short *)&D_06074a08->info->f76;
                         if (k <= 0)
                             k += 360;
@@ -550,6 +602,7 @@ int func_0600ef5c(char *name, int level, int music)
                             break;
                         }
                     }
+                /* playing: run the level clock */
                 } else if (D_06074b64 == 0) {
                     if (!D_06074bd4) {
                         D_06074bd4 = 30;
@@ -560,6 +613,7 @@ int func_0600ef5c(char *name, int level, int music)
                     }
                     D_06074bd4--;
                 }
+                /* story text: one more letter every 5 steps */
                 if (D_0605bf38) {
                     D_0605bf38--;
                     if (D_0605bc30)
@@ -581,7 +635,9 @@ int func_0600ef5c(char *name, int level, int music)
                             D_0605bf38 = 5;
                     }
                 }
+                /* water, slime and lava */
                 func_0600d2d8();
+                /* health above 100 drops by 1 every second */
                 if (D_06074a40.hp > 100) {
                     if (D_0605beb4)
                         D_0605beb4--;
@@ -591,7 +647,10 @@ int func_0600ef5c(char *name, int level, int music)
                         D_0605beb4 = 30;
                     }
                 }
+                /* power-ups run for a set time and warn during the last 3 seconds: a message,
+                   then a sound and a flash of colour every second */
                 if (!D_06065830) {
+                    /* Ring of Shadows (invisible) */
                     if (D_06074a24) {
                         int k, m, a, b;
 
@@ -614,6 +673,7 @@ int func_0600ef5c(char *name, int level, int music)
                                 D_06074b40 = -1;
                             }
                         }
+                        /* just started: a short flash of colour */
                         k = 900 - D_06074a24;
                         if (k > 16 && k < 36)
                             func_06041518(4, (unsigned char)(k - 16));
@@ -630,6 +690,7 @@ int func_0600ef5c(char *name, int level, int music)
                         if (D_06074a24 <= 19)
                             func_06041518(4, (unsigned char)D_06074a24);
                     }
+                    /* Quad Damage */
                     if (D_06074c50) {
                         D_06074c50--;
                         if (D_06074c50 <= 89) {
@@ -645,6 +706,7 @@ int func_0600ef5c(char *name, int level, int music)
                                 func_0600a918();
                         }
                     }
+                    /* Biosuit (breathe under water) */
                     if (D_06074b70) {
                         D_06074b70--;
                         D_0605bdc8 = 360;
@@ -667,6 +729,7 @@ int func_0600ef5c(char *name, int level, int music)
                             }
                         }
                     }
+                    /* Pentagram of Protection (cannot be hurt) */
                     if (D_06074c60) {
                         D_06074c60--;
                         if (D_06074c60 <= 89) {
@@ -692,6 +755,7 @@ int func_0600ef5c(char *name, int level, int music)
                 tics -= 2;
             }
         }
+        /* count down the time allowed between the buttons of a cheat code */
         {
             int i = D_06057388;
 
@@ -699,16 +763,20 @@ int func_0600ef5c(char *name, int level, int music)
                 if (D_0605bc4c)
                     D_0605bc4c--;
         }
+        /* draw less, or more, depending on the time that is left */
         if (!cd)
             func_0601b484();
+        /* moving textures and ripples on water */
         while (n > 1) {
             func_060166a4();
             func_06018144();
             n -= 2;
         }
+        /* moving doors and lifts, then the queued changes */
         func_06014f00();
         func_0602a6a4();
         func_0603e188();
+        /* on top of the world: map, weapon, messages, status bar */
         if (D_06074a28)
             func_060159e0(D_06074b74->pos.x, D_06074b74->pos.z, D_06074b74->pos.y, D_06074c80[0], D_06074b74->sect);
         if (!D_060c314c)
@@ -721,21 +789,25 @@ int func_0600ef5c(char *name, int level, int music)
         D_0605738c;
         func_0601d96c();
         func_06016844(ta, tb);
+        /* something asked to end the level at once */
         if (D_06065880 || D_06065884) {
             func_06035cb8();
             func_0604bfc4();
             func_0603de80();
             return D_06065884 ? D_06065884 : 3;
         }
+        /* A, B, C and Start together: back to the title screen */
         if (!(D_06074856 & 0x400) && !(D_06074856 & 0x100) && !(D_06074856 & 0x200) && !(D_06074856 & 0x800)) {
         quit:
             return 1;
         }
+        /* the pause menu; its answer is acted on after a fade to black */
         if (D_06074b64 == 0 && D_060c314c) {
             int k = func_0602dfcc();
 
             D_06074ca4 = k;
             if (k) {
+                /* case 100 and up: a saved game was loaded */
                 switch (k) {
                 case 1: case 2: case 5:
                     break;
@@ -758,6 +830,7 @@ int func_0600ef5c(char *name, int level, int music)
             func_0600e4b4();
         if (D_06074ca4 && D_06074b64 == 3)
             return D_06074ca4;
+        /* Start opens or closes the menu; so does pulling the control pad out */
         if (D_06074b64 == 0) {
             if (D_06074854)
                 nopad = 20;
@@ -777,10 +850,15 @@ int func_0600ef5c(char *name, int level, int music)
         }
         D_0605bc2c = D_06074856;
         func_0603d3dc(dt);
+        /* send the drawing list to the hardware, then wait for the screen */
         func_06035cb8();
         func_0604bfc4();
         D_0605738c;
         (*D_06000344)(-1, 0x2800);
+        /* lim = screen refreshes to spend on each picture, 1 to 2, so the speed stays even.
+           Ten quick pictures in a row lower it; one slow picture raises it again.
+           (-1, 0x2800) and (0xffffd7ff, 0) hold back and let through two hardware interrupts:
+           "drawing finished" and "memory copy finished". */
         if ((unsigned)D_06057388 < (unsigned)lim) {
             slow++;
             if (slow > 10) {
@@ -794,6 +872,7 @@ int func_0600ef5c(char *name, int level, int music)
         (*D_06000344)(0xffffd7ff, 0);
         while ((unsigned)D_06057388 < (unsigned)lim)
             ;
+        /* waits for one more refresh, then shows the picture; so never more than 30 a second */
         func_0603de80();
         (*D_06000344)(-1, 0x2800);
         if ((unsigned)(D_06057388 - 1) > (unsigned)lim) {
@@ -802,11 +881,13 @@ int func_0600ef5c(char *name, int level, int music)
                 lim = 2;
             slow = 0;
         }
+        /* dt = how long that picture took; x = where the button records are up to */
         tics += D_06057388;
         dt = D_06057388;
         x = D_0607484c;
         D_06057388 = 0;
         (*D_06000344)(0xffffd7ff, 0);
+        /* move the sky to match the view that is now on the screen */
         func_06036058(yaw, pitch);
         func_0604131c(1, 0, 1, 0xfffffff, (unsigned short)(D_060a0180 + 160), (unsigned short)(D_060847c0 + 120), (unsigned short)(D_06085778 + 160), (unsigned short)(D_060a1138 + 120));
         func_06016cb4();
@@ -814,6 +895,7 @@ int func_0600ef5c(char *name, int level, int music)
         pitch = D_06074c80[1];
         func_0603616c(1);
         if (!D_060c314c) {
+            /* dead: "Press A to continue", fade out, and try the level again */
             if (D_06065830 && !D_06065888) {
                 if (!D_06074bd8) {
                     func_06009d00(D_0605bf3c[0]);
@@ -824,6 +906,7 @@ int func_0600ef5c(char *name, int level, int music)
                 else if (D_06074b64 == 3)
                     return 2;
             }
+            /* the level is over: hold the player still, watch the camera */
             if (D_06074a40.next) {
                 D_06074b74->vel.x = 0;
                 D_06074b74->vel.y = 0;
@@ -832,6 +915,7 @@ int func_0600ef5c(char *name, int level, int music)
                 func_06016de0();
                 if (D_06074b60 && D_06074a08)
                     look(D_06074a08);
+                /* A pressed: show the story text if there is one, else go on */
                 if (D_0605bc28 && !D_06065888 && ((D_06074b64 == 0 && !(D_06074856 & 0x400)) || D_0605bc28 == 1 || !D_06074a08)) {
                     if (D_06074b3c) {
                         D_06065888 = 30;
@@ -843,6 +927,7 @@ int func_0600ef5c(char *name, int level, int music)
                         D_06074b80[0] = 0;
                         D_06074b48 = 0;
                         D_0605bf38 = 5;
+                        /* centre each line of the story */
                         {
                             int i;
 
@@ -854,6 +939,7 @@ int func_0600ef5c(char *name, int level, int music)
                         if (D_06074b64 == 0)
                             func_060090c8(4, 1);
                     }
+                /* C: change to the next camera now */
                 } else if (!(D_06074856 & 0x200))
                     D_06074bc4 = 0;
                 if (D_0606587c && D_06074b64 == 3) {

@@ -22,6 +22,8 @@ extern ent_t *func_0601ecf8(int, vec_t *, vec_t *, ent_t *, int, int, int, int, 
 extern void func_06013054(), func_06032820(), func_0602b738(), func_0603ea50(), func_0603e98c(), func_0602a7c4(), func_0602b9f4();
 extern void func_0601df28(), func_0601d11c(), func_0601d4fc();
 
+/* where the player looks, and the ammo. Each kind is counted twice, once for each of the
+   two weapons that use it */
 #define YAW D_06074c80[0]
 #define PITCH D_06074c80[1]
 #define SHELLS D_06074a40[9]
@@ -32,10 +34,13 @@ extern void func_0601df28(), func_0601d11c(), func_0601d4fc();
 #define ROCKETS2 D_06074a40[14]
 #define CELLS D_06074a40[15]
 #define ITEMS D_06074a40[7]
+/* random spread in whole degrees: -1 to 2, or -4 to 3 */
 #define RND4 (0x20000 - ((func_0601312c() & 3) << 16))
 #define RND8 (0x30000 - ((func_0601312c() & 7) << 16))
+/* NOT zero while the fire button is up (buttons read 0 while down) */
 #define PRESSED (D_06074856 & D_06061be0[D_06061bf0[0]])
 
+/* Quad Damage: four times the harm */
 static __inline__ int quad(int d)
 {
     if (D_06074c50)
@@ -50,6 +55,7 @@ static __inline__ int quad2(int d)
     return d;
 }
 
+/* "Nail Tracers" cheat: two nails out of five leave a trail */
 static __inline__ int tracer(void)
 {
     if (ITEMS & 32) {
@@ -73,7 +79,11 @@ static __inline__ int quad4(int d)
     return d << 2;
 }
 
-/* fire the player's weapon */
+/* Fire the player's weapon, D_060648b8: 0 axe, 1 shotgun, 2 double-barrelled shotgun,
+   3 nailgun, 4 super nailgun, 5 grenade launcher, 6 rocket launcher, 7 thunderbolt.
+   With the "Monster attack mode" cheat (ITEMS & 2) most of them fire what monsters fire,
+   as long as the level has that monster's pictures loaded.
+   Angles are degrees * 65536: 0xa0000 is 10 degrees, 0x5a0000 is 90. */
 void func_06032990(void)
 {
     vec_t dir, vel, v, pos, hit;
@@ -83,6 +93,7 @@ void func_06032990(void)
     int dmg, i, h, sect, d, fl, x, y, t;
 
     switch (D_060648b8) {
+    /* grenade: starts in front of the player and is thrown a little upwards */
     case 5:
         ROCKETS--;
         ROCKETS2--;
@@ -97,7 +108,9 @@ void func_06032990(void)
         vel.y += 0x60000;
         func_06039b40(func_060154cc(&pos, D_06074b74->sect), &pos, &vel, -YAW, -PITCH, D_06074a2c, 43, 120);
         break;
+    /* thunderbolt */
     case 7:
+        /* cheat: a monster's shot instead */
         if ((ITEMS & 2) && D_060b0a20[77] > -1) {
             CELLS--;
             x = RND4;
@@ -112,6 +125,7 @@ void func_06032990(void)
             pos.z = D_06074b74->pos.z + (dir.z << 5) + (dir.z << 4);
             func_0601df28(0, D_060b1270[77]);
             func_0601ecf8(func_060154cc(&pos, D_06074b74->sect), &pos, &vel, D_06074a2c, -YAW, func_06013018(PITCH + 0x3c0000), 77, 9, 0, 0, 0, 0);
+        /* fired with the player deep in water: every cell goes off at once, 35 harm for each */
         } else if (D_06074a30 && D_06074b4c > 1) {
             dmg = CELLS * 35;
             CELLS = 0;
@@ -119,6 +133,7 @@ void func_06032990(void)
                 dmg = quad4(dmg);
             func_0602b9f4(D_06074a2c, D_06074a2c, D_06074a2c->info, D_06074a2c->info->sect, dmg, 0, D_06074c50);
             func_0601e784(D_06074a2c->info->sect, D_06074a2c->info->pos.x, D_06074a2c->info->pos.y, D_06074a2c->info->pos.z, D_060648e0, 0x3000);
+        /* the bolt: find what it hits, then draw it from the gun to there */
         } else {
             info_t *me;
 
@@ -137,10 +152,12 @@ void func_06032990(void)
                 if (h & 0x80000) {
                     hit_t *e = &D_06074cc0[h & 0xffff];
 
+                    /* a monster (kind 5 or one of two others): hurt it */
                     if (e->ent->type == 5 || e->ent->kind == 70 || e->ent->kind == 74) {
                         func_0602b5c8(&pos, &hit, &v);
                         func_0602b738(e, me->f56, dmg, &v);
                         func_0603ea50(&hit, hsect, 2, 8);
+                        /* the bolt may jump on to others close by, each with one chance in four; they share the harm */
                         i = func_0602b7c8(hsect, &hit, (dmg * 9) << 16, near, 0, 6);
                         d = dmg / i;
                         for (i--; i != -1; i--) {
@@ -158,6 +175,7 @@ void func_06032990(void)
                                 d += d / i;
                         }
                     }
+                /* a wall: sparks, and set off the switch if it is one */
                 } else if (h & 0x40000) {
                     if (!func_0601e41c(h)) {
                         func_0603ea50(&hit, hsect, 1, 6);
@@ -170,6 +188,7 @@ void func_06032990(void)
         break;
     default:
         switch (D_060648b8) {
+        /* axe: hits only what is within 80 units */
         case 0: {
             int reach;
 
@@ -177,6 +196,7 @@ void func_06032990(void)
             h = func_0602c500(D_06074b74, &v, D_06074b74, D_06074b74->sect, &hit, &hsect);
             reach = 0x500000;
             dmg = quad(20);
+            /* fire button let go: finish the swing */
             if (PRESSED && func_0601d164() <= 1)
                 func_0601d11c(D_06032454[0], D_06032478[0].a, D_06032478[0].b);
             if (h & 0x80000)
@@ -199,6 +219,7 @@ void func_06032990(void)
             }
             break;
         }
+        /* shotgun: 6 pellets of 4 */
         case 1:
             if ((ITEMS & 2) && D_060b0a20[75] > -1) {
                 SHELLS--;
@@ -218,6 +239,7 @@ void func_06032990(void)
                 SHELLS--;
                 SHELLS2--;
                 dmg = quad(4);
+                /* add the harm up for each monster hit, so each is hurt once and not once a pellet */
                 for (i = 0; i < 6; i++) {
                     list[i] = -1;
                     cnt[i] = 0;
@@ -242,7 +264,9 @@ void func_06032990(void)
                 func_0602b6cc(D_06074a2c, t ? &v : 0, list, cnt, 6);
             }
             break;
+        /* double-barrelled shotgun: 14 pellets of 4, and more spread */
         case 2:
+            /* cheat: three shots side by side, 10 degrees apart */
             if ((ITEMS & 2) && D_060b0a20[14] > -1) {
                 SHELLS -= 2;
                 SHELLS2 -= 2;
@@ -269,6 +293,8 @@ void func_06032990(void)
                 vel.y = v.y << 4;
                 vel.z = v.z << 4;
                 func_0601ecf8(func_060154cc(&pos, D_06074b74->sect), &pos, &vel, D_06074a2c, -YAW, func_06013018(-0x5a0000 - PITCH), 14, 9, 0, 0, 0, 0);
+            /* only the normal shot ends with a break. After the cheat shot the original goes on into
+               the nailgun below, and fires a nail as well */
             } else {
                 SHELLS -= 2;
                 SHELLS2 -= 2;
@@ -297,11 +323,13 @@ void func_06032990(void)
                 func_0602b6cc(D_06074a2c, t ? &v : 0, list, cnt, 14);
                 break;
             }
+        /* nailgun: nails of 9, from the left and right barrel in turn */
         case 3:
             x = RND4;
             y = RND4;
             func_06032820(&v, x, y, 1);
             func_0602c500(D_06074b74, &v, D_06074b74, D_06074b74->sect, &hit, &hsect);
+            /* fire button let go, or out of nails: end the firing pictures */
             if ((PRESSED && func_0601d164() <= 1) || !NAILS) {
                 func_0601d4fc();
                 func_0601d11c(D_06032454[3], D_06032478[3].a, D_06032478[3].b);
@@ -323,6 +351,7 @@ void func_06032990(void)
             fl = tracer();
             func_0601ecf8(func_060154cc(&pos, D_06074b74->sect), &pos, &vel, D_06074a2c, -YAW, -PITCH, 18, dmg, fl, 0, 0, 0);
             break;
+        /* super nailgun: nails of 18, two used each time */
         case 4:
             x = RND8;
             y = RND8;
@@ -345,6 +374,7 @@ void func_06032990(void)
             fl = tracer();
             func_0601ecf8(func_060154cc(&pos, D_06074b74->sect), &pos, &vel, D_06074a2c, -YAW, -PITCH, 18, dmg, fl, 0, 0, 0);
             break;
+        /* rocket launcher */
         case 6:
             x = RND4;
             y = RND4;
@@ -359,6 +389,7 @@ void func_06032990(void)
             pos.x = D_06074b74->pos.x + (dir.x << 5) + (dir.x << 4) + vel.x;
             pos.y = D_06074b74->pos.y + (dir.y << 5) + (dir.y << 4) + vel.y;
             pos.z = D_06074b74->pos.z + (dir.z << 5) + (dir.z << 4) + vel.z;
+            /* cheat: a monster's missile that leaves a trail */
             if (D_060b0a20[76] > -1 && (ITEMS & 2))
                 func_060201fc(func_060154cc(&pos, D_06074b74->sect), pos.x, pos.y, pos.z, func_06013018(YAW + 0x5a0000), 0, D_06074a2c, 76, 1);
             else
@@ -368,6 +399,7 @@ void func_06032990(void)
             return;
         }
     }
+    /* all but the axe: kick the view up, up to 15 steps of a quarter degree, and light up the room */
     if (D_060648b8) {
         int k = 15 - D_060648bc;
 
