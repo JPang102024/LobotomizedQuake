@@ -17,10 +17,10 @@ python -B LobotomizedQuake/tools/makepatch.py -m # write changes.patch for the l
 | `F601E8B0.C` | `mod_keys`: while a mouse is connected, swaps left and right with the side step buttons |
 | `F601F4F8.C` | `mod_cross`: a white "+" in the middle of the view; `SIZE` and `COLOUR` change it |
 | `F6007588.C`, `F600BE3C.C`, `F600EE94.C` | call those instead of the original functions |
-| `F600EE94.C` | also lets the game draw 60 pictures a second |
+| `F600EE94.C` | also lets the game draw 60 frames per second |
 
 The original always waits at least one screen refresh before showing a picture, and showing it takes
-another, so it never draws more than 30 pictures a second. The mod lets that wait (`lim`) drop to 0.
+another, so it never draws more than 30 frames per second. The mod lets that wait (`lim`) drop to 0.
 Player movement (60 steps a second) and the rest of the game world (30 steps) have their own fixed
 rates, so the game does not run faster; monsters still move in 30 steps.
 

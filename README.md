@@ -1,4 +1,4 @@
-# LobotomizedQuake
+# LobotomizedQuake - An unofficial decompilation of Saturn Quake
 
 **DISCLAIMER: Claude was used for this project. You have been warned.**
 
@@ -25,7 +25,7 @@ The code compiles, with the original 1996 compiler, to exactly the same program 
 ## Play it
 
 You need Windows, your own disc image of Quake (USA) (`.cue` and `.bin` files), the
-[Ymir](https://github.com/ymir-emu/Ymir/releases/latest) emulator (version 0.3.2 or newer; tested with 0.4.3) and the BIOS from your own Saturn.
+[Ymir](https://github.com/ymir-emu/Ymir/releases/latest) emulator (version 0.3.2 or newer; tested with 0.4.3 AVX2 version) and the BIOS from your own Saturn. Don't ask me where to get the game or BIOS files.
 
 1. Unzip the player download, and copy your disc image into its `data` folder.
 2. Move your whole Ymir folder into the `LobotomizedQuake` folder, with the BIOS in Ymir's `roms\ipl`.
@@ -34,7 +34,7 @@ You need Windows, your own disc image of Quake (USA) (`.cue` and `.bin` files), 
 Your disc image is never changed. The `README.txt` in the download also explains the few Ymir
 settings for the mouse and for 60 fps.
 
-The original game never draws more than 30 pictures a second. The mod removes that limit, and with Ymir's
+The original game never draws more than 30 frames per second. The mod removes that limit, and with Ymir's
 `SH2ClockFactor` set to 300 it runs at about 60. The game itself does not run faster, and monsters
 still move at 30. So far this has only been tested in the first level.
 
