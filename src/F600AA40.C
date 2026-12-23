@@ -2,6 +2,7 @@ extern int abs(int);
 extern int D_0605bdd4, D_06074b70, D_06074cac;
 extern int D_0605bdf4[3];
 
+/* the Biosuit stops */
 void func_0600aa40(void)
 {
     int x, y, z;

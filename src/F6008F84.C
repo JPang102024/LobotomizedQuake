@@ -15,6 +15,7 @@ static __inline__ int set_tint(int r, int g, int b)
 
 #define clamp(a, b) (a + b < -255 ? -255 : a + b > 255 ? 255 : a + b)
 
+/* set the colour of the screen, and send it to the hardware now */
 void func_06008f84(int r, int g, int b)
 {
     if (set_tint(r, g, b)) {

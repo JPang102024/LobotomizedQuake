@@ -3,6 +3,7 @@ typedef struct { char pad[36]; int v; } obj40_t;
 extern band_t *D_060745b8;
 extern obj40_t *D_0607459c;
 
+/* all walls and floors of sector i belong to v now */
 void func_06036474(int i, int v)
 {
     int j;

@@ -1,5 +1,7 @@
 #include "ENT.H"
 #include "PAD.H"
+
+/* how high sector a is, from floor to ceiling */
 int func_0601328c(int a)
 {
     vec_t v;

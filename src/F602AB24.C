@@ -7,6 +7,7 @@ static __inline__ char read8(void)
     return D_06074594[D_0606a490++];
 }
 
+/* the same, into another kind of record */
 hdr_t *func_0602ab24(hdr_t *h)
 {
     unsigned short v;

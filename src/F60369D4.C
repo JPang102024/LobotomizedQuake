@@ -1,5 +1,7 @@
 #include "ENT.H"
 #include "PAD.H"
+
+/* one time in two, let something appear above e */
 void func_060369d4(ent_t *e)
 {
     int s, x, y, z;

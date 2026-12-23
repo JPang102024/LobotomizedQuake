@@ -73,6 +73,7 @@ static __inline__ int track(void)
         return 12;
 }
 
+/* which picture to show while the next level loads */
 int func_0602d090(void)
 {
     return track();

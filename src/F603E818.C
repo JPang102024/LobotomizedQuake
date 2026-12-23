@@ -3,6 +3,7 @@
 extern unsigned short func_0601312c();
 extern void func_0603e5f4(vec_t *, int, vec_t *, int, char, char, char, char, char, char);
 
+/* 80 slow particles of one colour each: something appears or disappears */
 void func_0603e818(vec_t *p, int sect)
 {
     vec_t v;

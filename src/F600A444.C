@@ -2,6 +2,7 @@ extern int D_0605be8c, D_0605be90[8];
 extern short D_060b0a40;
 extern void func_0601df28();
 
+/* a cry of pain that fits the cause: drowning, burning or anything else */
 void func_0600a444(void)
 {
     int s;

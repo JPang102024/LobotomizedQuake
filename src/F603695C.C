@@ -3,6 +3,7 @@
 extern info_t *D_06074b74;
 extern short *D_060b0a20;
 
+/* the picture for what e is doing; some have one for each side it can be seen from */
 void func_0603695c(ent_t *e)
 {
     unsigned short v = ((short *)e->f20)[*(short *)&e->f24];

@@ -1,3 +1,4 @@
+/* which weapon does pick-up k give? 7 = any other */
 int func_0600d5a4(int k)
 {
     if (k == 7) return 1;

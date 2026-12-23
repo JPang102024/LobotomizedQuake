@@ -6,6 +6,7 @@ extern int D_06063e44;
 extern ent_t *D_06069f98[50];
 extern void func_06021544(), func_06021418();
 
+/* make a fragment; there is room for 50 */
 ent_t *func_060217bc(int sect, vec_t *pos, vec_t *vel, int arg, int ang)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_06021544, 34, 4);

@@ -3,6 +3,7 @@
 extern ent_t *D_060c2620;
 extern void func_0601358c(), func_0602a664();
 
+/* piece that falls and stays lying on the ground */
 void func_0601f474(ent_t *e, int msg, ent_t *who)
 {
     switch (msg) {

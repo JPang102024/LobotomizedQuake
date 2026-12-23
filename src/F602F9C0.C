@@ -1,5 +1,6 @@
 #include "PART.H"
 
+/* add a box to the page */
 void func_0602f9c0(int x, int y, int a, int b, int c)
 {
     D_060c3270[D_0606b4b4].x = x << 16;

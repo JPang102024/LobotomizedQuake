@@ -6,6 +6,7 @@ typedef struct {
 extern int D_0606b4b4;
 extern part_t D_060c3270[];
 
+/* the parts of the page stay where they are */
 void func_0603163c(void)
 {
     int i;

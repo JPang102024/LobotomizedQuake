@@ -4,6 +4,7 @@
 typedef struct { char pad[16]; short kind, state; int f20, f24, h; short tag; } mover_t;
 extern void func_0602bc94(), func_0602bcfc(), func_06037694(), func_060376c0(), func_0601d704();
 
+/* part of the level that comes down once, when its signal comes */
 void func_0602883c(mover_t *m, int msg, int tag)
 {
     switch (msg) {

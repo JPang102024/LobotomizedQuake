@@ -7,6 +7,7 @@ extern short D_0606402a[];
 extern int D_06064950;
 extern void func_0602800c(), func_06036d28();
 
+/* make the small spawn that waits and bursts */
 ent_t *func_06028180(int sect)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_0602800c, 81, 5);

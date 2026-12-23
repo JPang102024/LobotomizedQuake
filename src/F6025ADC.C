@@ -5,6 +5,7 @@
 extern short D_06063f64[];
 extern void func_06025498();
 
+/* make an ogre */
 ent_t *func_06025adc(parm_t *p)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_06025498, 246, 5);

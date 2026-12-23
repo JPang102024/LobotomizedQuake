@@ -7,6 +7,7 @@ typedef struct { char pad[16]; short kind, s18, id, s22; int f24, f28, f32, f36,
 extern int D_06064950, D_06074a40[], D_06074c80;
 extern void func_06037d20(), func_06036420(), func_060363bc();
 
+/* make the talking head */
 mover_t *func_06038588(int kind, int arg)
 {
     mover_t *m = (mover_t *)func_0602a7a0(func_06037d20, 67, 2);

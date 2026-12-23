@@ -4,6 +4,7 @@
 extern short D_06063fe4[];
 extern void func_06027398();
 
+/* make something to pick up at a place, brightly lit */
 ent_t *func_060276e8(int sect, int x, int y, int z, int size)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_06027398, size, 1);

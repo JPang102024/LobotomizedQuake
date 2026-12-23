@@ -5,6 +5,7 @@
 extern short D_06063e90[];
 extern void func_06022250();
 
+/* make a grunt */
 ent_t *func_06022824(parm_t *p)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_06022250, 243, 5);

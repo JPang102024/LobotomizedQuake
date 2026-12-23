@@ -1,4 +1,6 @@
 #include "ENT.H"
+
+/* how far a reaches along the direction s of a wall */
 int func_060177b8(int a, short *s)
 {
     vec_t v;

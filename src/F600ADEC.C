@@ -17,6 +17,7 @@ void func_0600adec(int v)
     }
 }
 
+/* does nothing */
 void func_0600ae44(void)
 {
 }

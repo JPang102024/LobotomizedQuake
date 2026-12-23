@@ -5,6 +5,7 @@
 extern short D_06063f74[];
 extern void func_06025be8();
 
+/* make an enforcer */
 ent_t *func_060261f8(parm_t *p)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_06025be8, 245, 5);

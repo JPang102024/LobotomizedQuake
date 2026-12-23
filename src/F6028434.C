@@ -5,6 +5,7 @@ extern short D_06064032[];
 extern ent_t *D_06074a2c;
 extern void func_060283c0();
 
+/* make such a blow above src, for "arg" harm */
 ent_t *func_06028434(ent_t *src, int arg)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_060283c0, 65, 4);

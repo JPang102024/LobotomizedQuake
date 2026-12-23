@@ -2,6 +2,7 @@ extern int abs(int);
 extern int D_0605bdd0, D_06074c60, D_06074b6c;
 extern int D_0605bdf4[3];
 
+/* the Pentagram of Protection stops */
 void func_0600ab60(void)
 {
     int x, y, z;

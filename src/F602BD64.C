@@ -1,5 +1,6 @@
 typedef struct s { int pad[4]; int *info; int pad2[2]; struct s *to, *from; int nx, ny, nz, mx, my, mz; } link_t;
 
+/* join two stops of a line: the direction from one to the other, and back */
 void func_0602bd64(link_t *a, link_t *b)
 {
     int dx = b->info[0] - a->info[0];

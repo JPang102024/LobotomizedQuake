@@ -3,6 +3,7 @@ extern int D_06032454[8];
 extern struct { short a, b; } D_06032478[8];
 extern void func_0601d11c();
 
+/* show the weapon in hand at rest, when it comes up */
 void func_06034164(void)
 {
     switch (D_060648b8) {

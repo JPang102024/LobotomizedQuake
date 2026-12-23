@@ -18,6 +18,7 @@ static __inline__ void copy(short *s, short *d, int n)
         *d++ = *s++;
 }
 
+/* an empty drawing list, so the screen stays black while starting */
 void func_06032298(void)
 {
     short *p = D_0606b730;

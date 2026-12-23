@@ -3,6 +3,7 @@ extern int D_060c2620;
 extern void func_06028a88();
 extern void func_0602a684(), func_0602a8c0();
 
+/* make a floor that drops */
 mover_t *func_06028c3c(int kind)
 {
     mover_t *m = (mover_t *)func_0602a7a0(func_06028a88, 52, 3);

@@ -6,6 +6,7 @@ typedef struct { char pad[56]; ent_t *ent; char pad2[24]; } hit_t;
 extern hit_t D_06074cc0[];
 extern void func_0603695c(), func_0601833c(), func_0601358c(), func_0602a7c4(), func_060182ec();
 
+/* shot that does 20 harm and gives a yellow light */
 void func_06020f00(ent_t *e, int msg, ent_t *who)
 {
     ent_t *me = e;

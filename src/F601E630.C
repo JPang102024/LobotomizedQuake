@@ -6,6 +6,7 @@ extern unsigned short func_0601312c();
 extern short D_06063e06[];
 extern void func_0601e5c4();
 
+/* make a light that flickers */
 ent_t *func_0601e630(int sect)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_0601e5c4, 39, 1);

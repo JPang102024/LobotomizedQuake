@@ -7,6 +7,7 @@ static __inline__ void fill(int *p, int v, int n)
         *p++ = v;
 }
 
+/* the sound processor: 0 stop it, 1 give it a program that does nothing, 2 start it */
 void func_06032344(int mode)
 {
     int i;

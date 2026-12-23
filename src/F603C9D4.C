@@ -1,5 +1,6 @@
 extern void func_0601601c(), func_06012f80();
 
+/* read a block from the file and throw it away */
 void func_0603c9d4(int f)
 {
     int n, p;

@@ -5,6 +5,7 @@
 extern short D_06063f34[];
 extern void func_060240c8();
 
+/* make a zombie */
 ent_t *func_06024508(parm_t *p)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_060240c8, 249, 5);

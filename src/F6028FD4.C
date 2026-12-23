@@ -4,6 +4,7 @@
 #include "SPAWN.H"
 extern void func_0602bc94(), func_0602bcfc(), func_06037694(), func_060376c0(), func_0601d704();
 
+/* platform that one signal sends up, and that signal + 10000 sends down */
 void func_06028fd4(ent_t *d, int msg, int tag)
 {
     int s[2], dir;          /* s[0] = arrived, s[1] = state */

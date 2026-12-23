@@ -1,5 +1,6 @@
 extern unsigned short D_060ce3be, D_06064e54;
 
+/* how the colour memory is used: 0, 1 or 2 */
 void func_0603fc5c(unsigned int mode)
 {
     switch (mode) {

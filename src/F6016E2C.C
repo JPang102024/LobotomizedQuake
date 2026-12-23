@@ -1,6 +1,7 @@
 #include "ENT.H"
 #include "ADDPIC.H"
 
+/* load a picture: 64 x 64, 1 byte for a dot. once = only in video memory */
 void func_06016e2c(int f, int once)
 {
     short w;

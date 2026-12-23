@@ -10,6 +10,7 @@ typedef struct ent_s {
 
 extern ent_t *D_0607e120[1000];
 
+/* move everything in the level by its speed, once */
 void func_06013478(void)
 {
     int i;

@@ -8,6 +8,7 @@ typedef struct { char pad[36]; sw_t *user; } edge_t;
 extern edge_t *D_0607459c;
 extern void D_0603bd38();
 
+/* make a sound that plays now and then */
 sw_t *func_0603bdcc(void)
 {
     sw_t *m = (sw_t *)func_0602a7a0(D_0603bd38, 155, 6);

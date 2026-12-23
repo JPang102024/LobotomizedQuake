@@ -23,6 +23,7 @@ static __inline__ int add_pic(int kind, int rect, int b, int c, int flags)
     return n;
 }
 
+/* load a picture with 16 colours of its own (kind 5) */
 void func_060172f0(int f, int once)
 {
     int p = func_06012f6c(0, 0x820);

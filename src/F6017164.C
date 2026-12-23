@@ -1,6 +1,7 @@
 #include "ENT.H"
 #include "ADDPIC.H"
 
+/* load a packed picture of half size (kind 4) */
 void func_06017164(int f, int once)
 {
     short w, n;

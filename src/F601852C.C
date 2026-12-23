@@ -6,6 +6,7 @@ extern int D_06069df4, D_06069ba0;
 extern vec_t *D_06069b64[];
 extern char D_06069dfc[];
 
+/* which lights are close enough to wall e to matter? */
 void func_0601852c(edge_t *e)
 {
     vec_t v;

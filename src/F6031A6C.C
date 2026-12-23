@@ -2,6 +2,7 @@ typedef struct { char pad[112]; short active; short pad2; } slot_t;   /* 116 byt
 extern int D_0606b724;
 extern slot_t D_060c35f0[];
 
+/* is there any saved game? */
 int func_06031a6c(void)
 {
     int i;

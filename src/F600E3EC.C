@@ -26,6 +26,7 @@ static __inline__ void fade_tint(int x, int y, int z, int step)
     }
 }
 
+/* take control away for v refreshes, with a sound and a blue screen */
 void func_0600e3ec(int v)
 {
     D_0605bdc4 = v;

@@ -3,6 +3,7 @@
 extern int D_0606494c;
 extern void func_0601358c();
 
+/* pictures that change slowly, for ever */
 void func_06027bac(ent_t *e, int msg, ent_t *who)
 {
     switch (msg) {

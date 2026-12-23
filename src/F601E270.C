@@ -3,6 +3,7 @@ typedef struct { int a, b; short v; short pad; } voice_t;   /* 12 bytes */
 typedef struct { short r[16]; } slot_t;                    /* SCSP slot, 32 bytes */
 extern voice_t D_060b10e0[32];
 
+/* give all voices their strength back after a pause */
 void func_0601e270(void)
 {
     int i;

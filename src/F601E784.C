@@ -4,6 +4,7 @@
 extern short D_06063e06[];
 extern void func_0601e6c8(), func_06018288();
 
+/* make a flash of light: "curve" has four numbers for each of red, green and blue */
 ent_t *func_0601e784(int sect, int x, int y, int z, int *curve, int speed)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_0601e6c8, 39, 1);

@@ -5,6 +5,7 @@
 extern short D_06063ee0[];
 extern void func_0602303c();
 
+/* make Shub-Niggurath */
 ent_t *func_06023340(parm_t *p)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_0602303c, 252, 5);

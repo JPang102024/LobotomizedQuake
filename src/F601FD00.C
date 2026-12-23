@@ -5,6 +5,7 @@
 extern short D_06063e16[];
 extern void func_0601f754();
 
+/* make a rotfish */
 ent_t *func_0601fd00(parm_t *p)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_0601f754, 23, 5);

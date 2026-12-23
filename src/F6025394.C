@@ -5,6 +5,7 @@
 extern short D_06063f54[];
 extern void func_06024dc4();
 
+/* make a knight */
 ent_t *func_06025394(parm_t *p)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_06024dc4, 247, 5);

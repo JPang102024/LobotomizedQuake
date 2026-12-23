@@ -6,6 +6,7 @@ extern unsigned short func_0601312c();
 extern short *D_060b0a20;
 extern void func_06039c70(), func_06037850();
 
+/* make a pad that throws the player */
 ent_t *func_06039e30(int *src)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_06039c70, 97, 1);

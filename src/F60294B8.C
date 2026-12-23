@@ -7,6 +7,7 @@ extern wall_t *D_0607459c;
 extern int D_06064950;
 extern void func_0602935c();
 
+/* make a wall that opens for the player with the rune; m->mid is its middle */
 wm_t *func_060294b8(int wall)
 {
     wm_t *m = (wm_t *)func_0602a7a0(func_0602935c, 66, 6);

@@ -1,6 +1,7 @@
 extern int abs(int);
 extern int D_0605be00[3], D_0605bdf4[3];
 
+/* the same, and how fast (d) */
 void func_06008cec(int a, int b, int c, int d)
 {
     D_0605be00[0] = d;

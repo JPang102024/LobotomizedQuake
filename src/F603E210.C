@@ -4,6 +4,7 @@ extern node_t D_0607153c[200];
 extern node_t *D_0607347c[1000];
 extern int D_06074420, D_06064e48;
 
+/* particles: none in the air, all 200 free */
 void func_0603e210(void)
 {
     int i;

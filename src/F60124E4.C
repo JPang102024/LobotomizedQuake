@@ -2,6 +2,7 @@ extern char D_06065f74[][256];
 extern short D_06065974[][256];
 extern void func_06034b9c();
 
+/* draw one letter */
 void func_060124e4(int x, int y, int font, unsigned char c)
 {
     short p[2];

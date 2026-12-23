@@ -3,6 +3,7 @@
 extern unsigned int D_06074c58;
 extern void func_0601358c(), func_060364c0();
 
+/* light that flickers: brighter and darker, all of them together */
 void func_0601e5c4(ent_t *e, int msg, ent_t *who)
 {
     int v;

@@ -6,6 +6,7 @@ static __inline__ char read8(void)
 
 typedef struct { int n; int x, y, z, ang; char a, b; } parm_t;
 
+/* read what most things need: sector, place, direction, two bytes of settings */
 parm_t *func_0602aa50(parm_t *p)
 {
     p->n = read16();

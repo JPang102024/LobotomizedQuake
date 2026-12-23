@@ -3,6 +3,7 @@ extern int D_06068158;
 extern int func_0604d17c(int);
 extern void func_0604cad8(int);
 
+/* close the open file */
 void func_06015fc0(void)
 {
     func_0604d17c(D_06068158);

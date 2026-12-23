@@ -2,6 +2,7 @@ typedef struct { char pad[8]; char c8, c9, c10, c11, c12, c13, c14, c15; } scl_t
 extern char D_0605beea[];
 extern void func_0603fc5c(), func_06040248(), func_06040280(), func_0604073c(), func_06040950(), func_060409a8();
 
+/* set up the background screens */
 void func_0600c47c(void)
 {
     scl_t s;

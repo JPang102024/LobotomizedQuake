@@ -2,6 +2,7 @@
 #include "PAD.H"
 extern void func_0601358c(), func_0602a810();
 
+/* shot that stays for as long as its pictures last, or until it touches something */
 void func_0601e844(ent_t *e, int msg, ent_t *who)
 {
     int a, b;

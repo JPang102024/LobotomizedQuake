@@ -8,6 +8,7 @@ extern int D_06064950;
 extern sector_t *D_060745b8;
 extern void func_060299a4(), func_06036474();
 
+/* make a teleporter */
 lift_t *func_06029cc0(void)
 {
     lift_t *m = (lift_t *)func_0602a7a0(func_060299a4, 164, 2);

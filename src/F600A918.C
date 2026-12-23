@@ -24,6 +24,7 @@ static __inline__ int add_tint(int dx, int dy, int dz)
     return 1;
 }
 
+/* the Quad Damage stops */
 void func_0600a918(void)
 {
     if (D_0605bdd8) {

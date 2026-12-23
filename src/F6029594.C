@@ -2,6 +2,7 @@
 #include "PAD.H"
 extern void func_0601358c(), func_0602a810();
 
+/* pictures that rise for a while, then disappear */
 void func_06029594(ent_t *e, int msg, ent_t *who)
 {
     switch (msg) {

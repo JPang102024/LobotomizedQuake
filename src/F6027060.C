@@ -5,6 +5,7 @@
 extern short D_06063fcc[];
 extern void func_06026a00();
 
+/* make a shambler */
 ent_t *func_06027060(parm_t *p)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_06026a00, 242, 5);

@@ -9,6 +9,7 @@ extern edge_t *D_0607459c;
 extern short D_0607e06c;
 extern void func_06013af0();
 
+/* try the walls and floors of sector n (func_06014644 has this built in) */
 void func_06013d74(int n, info_t *i)
 {
     sector_t *s = &D_060745b8[n];

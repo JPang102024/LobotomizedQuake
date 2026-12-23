@@ -6,6 +6,7 @@ extern short D_06063fe4[], *D_060b0a20;
 extern int D_06064b54;
 extern void func_06037880(), func_06008b74();
 
+/* make a camera; it starts on the list of things that are asleep */
 ent_t *func_0603794c(parm_t *p)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_06037880, 254, 1);

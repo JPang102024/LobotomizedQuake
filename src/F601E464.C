@@ -37,6 +37,7 @@ int func_0601e464(ent_t *e)
     return 0;
 }
 
+/* the player's own "brain": it only listens to being hurt */
 void func_0601e4f8(ent_t *e, int msg, int a, int b)
 {
     if (msg == 10)

@@ -5,6 +5,7 @@ extern short D_060b0a40[];
 extern ent_t *D_06074a2c;
 extern void func_0601df28(), func_06009d00(), func_06018288();
 
+/* pick up the Quad Damage: 900 steps (30 seconds); the player also gives light */
 void func_0600a86c(void)
 {
     if (D_0605bdd8 == 0) {

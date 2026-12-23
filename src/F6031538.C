@@ -1,5 +1,6 @@
 #include "PART2.H"
 
+/* the parts of the page come up from below */
 void func_06031538(void)
 {
     int i;

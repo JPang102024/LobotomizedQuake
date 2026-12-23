@@ -3,6 +3,7 @@ extern int D_0605bdd4, D_06074b70, D_06074cac;
 extern short D_060b0a40[];
 extern void func_0601df28(), func_06009d00();
 
+/* pick up the Biosuit: 900 steps (30 seconds) */
 void func_0600a9ac(void)
 {
     if (D_0605bdd4 == 0) {

@@ -5,6 +5,7 @@ extern int D_06071228, D_06071220;
 extern req_t D_060c7200[64];
 extern blk_t D_060c7400[];
 
+/* wait until the DSP has finished model "key"; returns the result, 0 if it was never asked for */
 blk_t *func_0603dc40(int key)
 {
     int i;

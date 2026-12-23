@@ -1,6 +1,7 @@
 extern void func_0601601c();
 extern int D_060c7020[];
 
+/* load a set of pictures, some with colours of their own; returns how many */
 int func_0603d40c(int f, char **pal, char **pix)
 {
     int n, i, k;

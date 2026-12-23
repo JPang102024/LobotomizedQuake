@@ -3,6 +3,7 @@ extern int D_06069ba4;
 extern int D_06069b64[15];
 extern trip_t D_06069c64[15], D_06069d1c[15];
 
+/* let thing v give light of colour (a, b, c). There can be 15 at once */
 void func_06018288(int v, int a, int b, int c)
 {
     int i;

@@ -1,6 +1,7 @@
 typedef struct { short x, y, z, pad; } svec_t;
 extern svec_t *D_060745a0;
 
+/* corner point i of the level, in 16.16 */
 int *func_060125ec(int i, int *out)
 {
     int k = 0;

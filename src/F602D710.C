@@ -1,5 +1,6 @@
 extern int D_06074ca8, D_06074a40[];
 
+/* may line b of menu page a be chosen now? */
 int func_0602d710(int a, int b)
 {
     if (a == 4 && b == 2)

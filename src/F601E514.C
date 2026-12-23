@@ -7,6 +7,7 @@ extern short D_06063e04[];
 extern int D_06074c80;
 extern void D_0601e4f8();
 
+/* make the player in a sector; start = read the place from the level's list */
 ent_t *func_0601e514(int sect, int start)
 {
     ent_t *e = (ent_t *)func_0602a7a0(D_0601e4f8, 13, 5);

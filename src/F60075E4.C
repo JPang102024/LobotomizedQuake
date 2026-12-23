@@ -4,6 +4,7 @@ extern char D_060745d0[];
 extern void (*D_06000344)();
 extern void func_060075d4(), D_06007290(), func_06007488(), func_06007588(), func_0604b6d0();
 
+/* hook the refresh routines above to their interrupts, and start reading the pads */
 void func_060075e4(void)
 {
     D_06074888 = 0;

@@ -25,6 +25,15 @@ The build links 1,306 source files. 726 of the 733 game functions are matched in
 Naming: functions are `func_xxxxxxxx`, other addresses `D_xxxxxxxx` (8 lowercase hex digits).
 `D_` symbols are defined in the linker script at their original addresses.
 
+## The comments
+
+Every C function has a short description above it. They come from reading the code and the game's own
+texts; the original names and comments are not known, so some may be wrong. `src/ENT.H` lists the message
+numbers that monsters, doors and items react to. "Harm" is damage, a "step" is one of the 30 a second in
+which the world moves, and a "refresh" is one of the 60 a second of the screen.
+
+Some functions are never called. The compiler copied most of those into the functions that use them.
+
 ## What stays in assembly
 
 Seven routines. The descriptions come from reading the assembly and what calls it; the original

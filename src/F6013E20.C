@@ -12,6 +12,7 @@ typedef struct {
     int flags;          /* +0x3c  0x10 = half gravity, 0x2000 = no drag */
 } body_t;
 
+/* move a body one step: gravity, half as much in water, then its speed */
 void func_06013e20(body_t *o)
 {
     if (!(o->flags & 16))
@@ -23,6 +24,7 @@ void func_06013e20(body_t *o)
     o->y += o->vy;
 }
 
+/* slow a body down by its drag; up and down only in water */
 void func_06013e58(body_t *o)
 {
     if (o->drag == 0x10000 || (o->flags & 0x2000))

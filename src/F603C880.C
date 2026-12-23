@@ -5,6 +5,7 @@
 extern short *D_060b0a20;
 extern void func_0603c110();
 
+/* make the master of the arena */
 ent_t *func_0603c880(parm_t *p)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_0603c110, 71, 1);

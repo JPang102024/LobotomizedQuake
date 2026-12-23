@@ -1,5 +1,6 @@
 extern int D_060648c0, D_060648c8, D_060648cc, D_060648d0, D_060648d4, D_0606b798[2];
 
+/* the swing of the weapon, one step */
 void func_0603255c(void)
 {
     if (D_060648c0) {

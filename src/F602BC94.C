@@ -12,6 +12,7 @@ static __inline__ void area_centre(int n, vec_t *v)
     v->z = D_060745b8[D_060745b4[n].obj].z << 16;
 }
 
+/* sound from the middle of a moving part of the level */
 void func_0602bc94(mover_t *m, int snd)
 {
     vec_t v;

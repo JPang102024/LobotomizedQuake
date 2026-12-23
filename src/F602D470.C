@@ -5,6 +5,7 @@ extern char *D_060646a4;
 extern char *func_0602d080();
 extern char *func_060317d4();
 
+/* the pages for loading and saving: name each line after the level saved there */
 void func_0602d470(void)
 {
     int i;

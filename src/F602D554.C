@@ -2,6 +2,7 @@ extern int D_060c314c, D_060647e4, D_060c3150, D_060c3144, D_060c35e0;
 extern volatile int D_06057394;
 extern int D_060c3130[5], D_06064794[5];
 
+/* close the menu, and keep the chosen lines in range */
 void func_0602d554(void)
 {
     int i;

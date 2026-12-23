@@ -25,6 +25,7 @@ static __inline__ void sprite(int x, int y, int w, int h, int addr, int mode)
     func_06035260(&c);
 }
 
+/* draw menu picture n as a dark shadow */
 void func_0602f78c(int x, int y, int n)
 {
     sprite(x, y, D_0606b57c[n][0], D_0606b57c[n][1], D_0606b63c[n], 169);

@@ -6,6 +6,7 @@ typedef struct { char pad[16]; short flags, pad2[5]; } sec_t;
 extern sec_t *D_060745b8;
 extern void func_0602a2c4();
 
+/* make a fixed gun. Kinds 167 and 168 also light up the line they fire along */
 ent_t *func_0602a508(int kind)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_0602a2c4, kind, 6);

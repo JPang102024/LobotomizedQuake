@@ -4,6 +4,7 @@
 typedef struct { char pad[16]; info_t *info; int f20, f24; int *curve; int speed, t; } glow_t;
 extern void func_0601833c(), func_0601358c(), func_060182ec();
 
+/* a flash of light: follows its curve of colours, then disappears */
 void func_0601e6c8(glow_t *e, int msg, glow_t *who)
 {
     int r, g, b;

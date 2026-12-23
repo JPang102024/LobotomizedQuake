@@ -3,6 +3,7 @@ typedef struct { char pad[16]; int n; int pad2; rec16_t **list; int pad3[2]; } g
 extern rec16_t D_060815c0[], D_060847b0[];
 extern grp_t D_06063c08[6];
 
+/* forget which pictures are in video memory, except those that always stay there */
 void func_06016950(void)
 {
     int i, j;

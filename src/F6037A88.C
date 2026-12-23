@@ -5,6 +5,7 @@
 extern short D_060b12ea;
 extern void func_06037694(), func_060376c0(), func_0600e3d8(), func_0602bc94();
 
+/* part of the level that goes with the talking head: one signal raises it, another lets it fall */
 void func_06037a88(ent_t *m, int msg, int tag)
 {
     int d;

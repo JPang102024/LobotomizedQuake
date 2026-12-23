@@ -1,6 +1,7 @@
 extern int D_06081410[];
 extern void func_0601601c();
 
+/* load the level's other blocks of data */
 void func_06017680(int f)
 {
     int n, len, i, p;
@@ -14,6 +15,7 @@ void func_06017680(int f)
     }
 }
 
+/* always 0 */
 int func_060176e8(void)
 {
     return 0;

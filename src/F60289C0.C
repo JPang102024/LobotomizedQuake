@@ -4,6 +4,7 @@
 typedef struct { char pad[16]; short kind, s18; int ang, f24, f28; short amp; } mover_t;
 extern void func_0602896c(), func_06037694();
 
+/* make that, and start it somewhere in its movement */
 mover_t *func_060289c0(int kind)
 {
     mover_t *m = (mover_t *)func_0602a7a0(func_0602896c, 51, 3);

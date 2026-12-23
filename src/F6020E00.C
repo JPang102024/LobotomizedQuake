@@ -5,6 +5,7 @@
 extern short D_06063e2a[];
 extern void func_06020708();
 
+/* make a scrag */
 ent_t *func_06020e00(parm_t *p)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_06020708, 37, 5);

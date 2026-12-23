@@ -5,6 +5,7 @@
 extern short D_06063ed0[];
 extern void func_06022928();
 
+/* make a fiend */
 ent_t *func_06022f38(parm_t *p)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_06022928, 253, 5);

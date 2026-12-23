@@ -6,6 +6,7 @@ extern unsigned short func_0601312c();
 typedef struct { short k, t; char pad[12]; short kind, s18; int f20, f24, f28; short s32, s34, s36, s38; } mover_t;
 extern void func_06028fd4();
 
+/* make that */
 mover_t *func_0602911c(int kind, int size, short lo, short hi)
 {
     mover_t *m = (mover_t *)func_0602a7a0(func_06028fd4, size, 3);

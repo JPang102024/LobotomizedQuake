@@ -6,6 +6,7 @@ extern short D_06064034[], *D_060b0a20;
 extern int abs(int);
 extern void func_06029594(), func_0601358c();
 
+/* make those; n = how far they rise */
 ent_t *func_060295f8(int sect, vec_t *pos, int n)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_06029594, 78, 1);
@@ -25,6 +26,7 @@ ent_t *func_060295f8(int sect, vec_t *pos, int n)
     return e;
 }
 
+/* bit that rises, faster and faster, and gets smaller until it is gone */
 void func_060296c8(ent_t *e, int msg, ent_t *who)
 {
     switch (msg) {

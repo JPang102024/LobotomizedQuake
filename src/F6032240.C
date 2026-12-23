@@ -1,6 +1,7 @@
 extern volatile short D_060648ac;
 extern short D_0606b72a;
 
+/* count the interrupts, for the function below */
 void func_06032240(void)
 {
     ++D_060648ac;

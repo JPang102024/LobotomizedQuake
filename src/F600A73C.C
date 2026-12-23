@@ -3,6 +3,7 @@ extern int D_0605bdcc, D_06074a24, D_06074b40;
 extern short D_060b0a40[];
 extern void func_0601df28(), func_06009d00();
 
+/* pick up the Ring of Shadows: 900 steps (30 seconds) */
 void func_0600a758(void)
 {
     if (D_0605bdcc == 0) {

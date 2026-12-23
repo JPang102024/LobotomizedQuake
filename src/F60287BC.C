@@ -3,6 +3,7 @@ extern int D_060c2620;
 extern void func_060285b8();
 extern void func_0602a684(), func_0602a8c0(), func_060284ec();
 
+/* make a sliding door; kinds 54 to 57 need a key */
 mover_t *func_060287bc(int size, int kind)
 {
     mover_t *m = (mover_t *)func_0602a7a0(func_060285b8, size, 3);

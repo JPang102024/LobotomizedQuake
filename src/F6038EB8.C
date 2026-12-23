@@ -5,6 +5,7 @@ extern short D_06064b72[];
 extern int D_06064950;
 extern void D_06038bb4(), func_06014ea4();
 
+/* make a box that breaks open; kinds 89 and 90 burn */
 ent_t *func_06038eb8(int sect, int size)
 {
     typedef struct { char pad[16]; info_t *info; int f20, f24; short time, id; int f32, pad2[5], f56, f60; } it_t;

@@ -1,5 +1,6 @@
 typedef struct { int a, b; } cmd_t;
 
+/* stop the music */
 int func_06016270(void)
 {
     cmd_t c;

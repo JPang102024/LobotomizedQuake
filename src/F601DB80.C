@@ -14,6 +14,7 @@ static __inline__ int load_sounds(int f, short *tab, int cnt)
     return n;
 }
 
+/* load the sounds that every level uses */
 int func_0601db80(int f)
 {
     return load_sounds(f, D_060b0a40, 8);

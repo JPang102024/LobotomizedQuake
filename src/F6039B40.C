@@ -5,6 +5,7 @@
 extern short D_06064bb8[];
 extern void func_0603983c();
 
+/* throw a grenade (kind 43), or a zombie's piece of meat (kind 73); arg = the harm it does */
 ent_t *func_06039b40(int sect, vec_t *pos, vec_t *vel, int ang, int pitch, int owner, int kind, int arg)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_0603983c, kind, 4);

@@ -5,6 +5,7 @@
 extern short *D_060b0a20;
 extern void func_0601f474();
 
+/* make such a piece; up = throw it higher */
 ent_t *func_0601f4f8(int sect, vec_t *pos, int pic, int up, int frame)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_0601f474, 86, 1);

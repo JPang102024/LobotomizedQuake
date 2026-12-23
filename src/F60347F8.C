@@ -14,6 +14,7 @@ static __inline__ int skill_file(void)
     return r;
 }
 
+/* load the texts: the file has one block for each language; read up to the right one, which then stays */
 void func_060347f8(int f)
 {
     int n, i, p;

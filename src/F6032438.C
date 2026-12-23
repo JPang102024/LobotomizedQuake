@@ -6,6 +6,7 @@ static __inline__ void fill(short *p, short v, int n)
         *p++ = v;
 }
 
+/* clear the sound chip's effect program */
 void func_06032438(void)
 {
     fill((short *)0x25b00800, 0, 0x400);

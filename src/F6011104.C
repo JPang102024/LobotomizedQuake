@@ -1,3 +1,4 @@
+/* is there a file of this name? A "+" in front does not count */
 int func_06011108(char *name)
 {
     int f;

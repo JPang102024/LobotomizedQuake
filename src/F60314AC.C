@@ -1,5 +1,6 @@
 #include "PART2.H"
 
+/* the parts of the page come in from the left and the right in turn */
 void func_060314ac(void)
 {
     int i;

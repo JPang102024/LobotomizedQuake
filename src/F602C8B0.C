@@ -9,6 +9,7 @@ extern wall_t *D_0607459c;
 extern int D_06074578;
 extern vec_t *func_060125ec();
 
+/* free list for sorting; and mark the openings that are a step of more than 16 units up */
 void func_0602c8b0(void)
 {
     vec_t v;

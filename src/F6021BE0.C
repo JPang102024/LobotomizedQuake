@@ -4,6 +4,7 @@
 extern short D_06063e7c[], *D_060b0a20;
 extern void func_060219ac();
 
+/* make a thrown thing (kind 43) that func_060219ac runs */
 ent_t *func_06021be0(int sect, vec_t *pos, vec_t *vel, int arg)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_060219ac, 43, 4);

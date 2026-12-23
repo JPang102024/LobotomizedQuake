@@ -6,6 +6,7 @@ extern unsigned short func_0601312c();
 typedef struct { char pad[18]; short state; int timer, f24, h, step; } lift_t;
 extern void func_06037694(), func_060376c0();
 
+/* floor that shakes while the view shakes (after an explosion) */
 void func_06038f90(lift_t *l, int msg)
 {
     if (msg == 0) {

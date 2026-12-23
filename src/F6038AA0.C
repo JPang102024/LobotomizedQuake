@@ -7,6 +7,7 @@ typedef struct { char pad[16]; short sect, busy; int f20; ent_t *f24, *f28; } tr
 extern info_t *D_06074b74;
 extern void func_060375b0();
 
+/* the player comes into a sector: send a signal, once */
 void func_06038aa0(trig_t *t, int msg, ent_t *who)
 {
     ent_t *old;

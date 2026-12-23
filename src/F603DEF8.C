@@ -6,6 +6,7 @@ extern short D_060cf0ca, D_060cf0c4;
 extern void func_0603fbb4();
 #define REG16(a) (*(volatile short *)(a))
 
+/* called at every refresh: change to the new picture if it is ready */
 void func_0603def8(void)
 {
     int mode;

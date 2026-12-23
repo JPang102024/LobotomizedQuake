@@ -6,6 +6,7 @@ extern int D_06074c50;
 extern ent_t *D_06074a2c;
 extern void func_060210dc();
 
+/* make such a bomb */
 ent_t *func_060211e0(int sect, vec_t *pos, vec_t *vel, int arg)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_060210dc, 41, 4);

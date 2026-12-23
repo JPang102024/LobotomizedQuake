@@ -7,6 +7,7 @@ static __inline__ int FMUL(int a, int b)
     return r;
 }
 
+/* a * b in 16.16 */
 int func_06012d58(int a, int b)
 {
     return FMUL(a, b);

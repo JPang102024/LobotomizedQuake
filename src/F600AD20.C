@@ -6,6 +6,7 @@ extern obj_t *D_06074b74;
 extern int D_06065830;
 extern int D_06065834;
 
+/* stop the player and take away control */
 void func_0600ad20(void)
 {
     int i, *p;

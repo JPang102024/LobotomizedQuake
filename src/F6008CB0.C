@@ -1,6 +1,7 @@
 extern int abs(int);
 extern int D_0605bdf4[3];
 
+/* set the colour the screen moves towards */
 void func_06008cb0(int a, int b, int c)
 {
     if (abs(a) <= 255 && abs(b) <= 255 && abs(c) <= 255) {

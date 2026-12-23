@@ -45,6 +45,7 @@ void func_060157ac(void)
     }
 }
 
+/* does nothing */
 void func_060159c4(void)
 {
 }

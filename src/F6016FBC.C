@@ -1,6 +1,7 @@
 #include "ENT.H"
 #include "ADDPIC.H"
 
+/* load a packed picture (kind 1) */
 void func_06016fbc(int f, int once)
 {
     short hd[2];

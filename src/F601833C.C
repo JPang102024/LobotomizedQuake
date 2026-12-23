@@ -2,6 +2,7 @@ extern int D_06069b64[15];
 extern char D_06063d69;
 extern char D_06069dd4[];
 
+/* v stops giving light */
 void func_0601833c(int v)
 {
     int i;

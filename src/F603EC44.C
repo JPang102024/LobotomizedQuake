@@ -5,6 +5,7 @@ extern void func_0602a684(), func_0602a8c0(), func_0602a664(), func_0602a9b4();
 extern unsigned short func_0601312c();
 extern void func_0603e5f4(vec_t *, int, vec_t *, int, char, char, char, char, char, char);
 
+/* 6 particles to both sides of a flying shot, one colour */
 void func_0603ec44(vec_t *p, vec_t *dir, int sect)
 {
     vec_t v;

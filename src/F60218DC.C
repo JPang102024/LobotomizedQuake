@@ -5,6 +5,7 @@
 extern void func_0601df64(), func_0601dbd8();
 extern short D_060b1270[];
 
+/* an explosion at e; under water a dull one with bubbles */
 void func_060218dc(ent_t *e)
 {
     short regs[14];

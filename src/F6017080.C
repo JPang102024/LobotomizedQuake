@@ -1,6 +1,7 @@
 #include "ENT.H"
 #include "ADDPIC.H"
 
+/* load a packed picture that uses colours b (kind 1, or 4 = half size) */
 void func_06017080(int f, int flags)
 {
     short a, b, n;

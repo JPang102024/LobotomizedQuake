@@ -4,6 +4,7 @@ extern void (*D_0600026c)();
 extern void func_0603def8();
 #define REG16(a) (*(volatile short *)(a))
 
+/* start of the screen refresh: change picture if one is ready, and fade all colours with the offset registers */
 void func_06007488(void)
 {
     func_0603def8();

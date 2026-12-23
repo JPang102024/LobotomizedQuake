@@ -2,6 +2,7 @@
 #include "PAD.H"
 extern void func_0602a810(), func_0603e818();
 
+/* a dead monster disappears in a puff of sparks */
 void func_0601e3d4(ent_t *e)
 {
     vec_t v;

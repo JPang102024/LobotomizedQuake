@@ -1,6 +1,7 @@
 typedef struct { char pad[8]; short s8, s10, s12, s14; char pad2[12]; int f28; char pad3[43]; char arr[35]; } save_t;
 extern void func_06031c38();
 
+/* a new game: nothing done yet in any level */
 void func_06031cdc(save_t *s)
 {
     int i;

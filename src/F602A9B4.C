@@ -7,6 +7,8 @@ extern unsigned short func_0601312c();
 
 /* read an entity's position and angle (0 = skip them) */
 void func_0602a9b4_(void);
+
+/* read a place and a direction from the level's list into i, or skip them */
 void func_0602a9b4(i)
 info_t *i;
 {

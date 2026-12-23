@@ -6,6 +6,7 @@ extern unsigned short func_0601312c();
 extern short D_06063fe0[];
 extern void func_06027168(), func_06036d28();
 
+/* make those (kind 228) */
 ent_t *func_060271c0(int sect, int x, int y, int z)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_06027168, 228, 1);

@@ -2,6 +2,7 @@ extern short D_060c3e02;
 extern int D_060c7020[];
 extern void func_06034b9c(int, short, short, short, short *, short *);
 
+/* the same, shaded from colour a (top) to b (bottom) */
 void func_0603d6ac(int x, int y, unsigned char *s, int adv, unsigned short a, unsigned short b, int flags)
 {
     short p[2];

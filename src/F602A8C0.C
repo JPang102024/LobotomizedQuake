@@ -4,6 +4,7 @@ extern rec18_t *D_060745b4;
 extern short *D_06074588;
 extern obj40_t *D_0607459c;
 
+/* all walls of moving part i belong to v now, so it hears about touches and shots */
 void func_0602a8c0(int i, int v)
 {
     int j;

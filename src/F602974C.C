@@ -4,6 +4,7 @@
 extern short D_0606403a[];
 extern void D_060296c8();
 
+/* make such a bit */
 ent_t *func_0602974c(int sect, vec_t *pos, vec_t *vel)
 {
     ent_t *e = (ent_t *)func_0602a7a0(D_060296c8, 79, 1);

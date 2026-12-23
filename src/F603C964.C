@@ -1,5 +1,6 @@
 extern void func_0601601c();
 
+/* load a picture of w by h bytes; returns where it is */
 int func_0603c964(int f, int *w, int *h)
 {
     short a, b, c;

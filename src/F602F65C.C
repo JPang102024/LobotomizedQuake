@@ -1,6 +1,7 @@
 typedef struct { short r[16]; } cmd_t;
 extern void func_06035260();
 
+/* draw a picture of w * 8 by h dots from video memory */
 void func_0602f65c(int x, int y, int w, int h, int addr, int colr)
 {
     cmd_t c;

@@ -1,5 +1,6 @@
 extern unsigned short D_060ce3b0, D_06064e54;
 
+/* switch the television picture on or off */
 void func_06013248(int on)
 {
     if (on)

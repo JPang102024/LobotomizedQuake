@@ -8,6 +8,7 @@ extern int D_06074c50;
 extern ent_t *D_06074a2c;
 extern void func_0603695c(), func_0601358c(), func_0602a7c4();
 
+/* bouncing bomb: goes off on touching someone, or after 2 seconds; 20 harm, 40 with Quad Damage */
 void func_060210dc(ent_t *me, int msg, ent_t *who)
 {
     ent_t *e = me;

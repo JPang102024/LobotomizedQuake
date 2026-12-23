@@ -15,6 +15,7 @@ void func_06037480(vec_t *a, vec_t *b, vec_t *pos, vec_t *step, int lift, int sh
     pos->z += step->z;
 }
 
+/* does nothing */
 void func_0603752c(void)
 {
 }

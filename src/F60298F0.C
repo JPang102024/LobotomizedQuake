@@ -7,6 +7,7 @@ extern short func_0602a944();
 extern void func_06029804(), func_06036d28(), func_0602a684();
 typedef struct { char pad[16]; info_t *info; int f20; short s24, s26, s28; } item_t;
 
+/* make that */
 item_t *func_060298f0(int sect)
 {
     item_t *e = (item_t *)func_0602a7a0(func_06029804, 68, 1);

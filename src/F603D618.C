@@ -2,6 +2,7 @@ extern short D_060c3e00[];
 extern int D_060c7020[], D_060c71f0;
 extern void func_06034b9c(int, short, short, short, short *, short *);
 
+/* draw a text in the large letters; adv = how far apart */
 void func_0603d618(int x, int y, unsigned char *s, int adv, int flags)
 {
     short p[2];

@@ -15,6 +15,7 @@ static __inline__ void explode(vec_t *p, int sect)
     func_0601e044(0, p, D_060b1270[164]);
 }
 
+/* a monster that waits out of sight comes out when its number is called (built into each monster) */
 void func_0601e2f4(ent_t *e, int msg)
 {
     int k;

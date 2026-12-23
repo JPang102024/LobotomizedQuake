@@ -2,6 +2,7 @@
 #include "PAD.H"
 extern void func_0601358c();
 
+/* something that is not seen for the first second, then moves (kind 32 or 33) */
 void func_0601f620(ent_t *e, int msg, ent_t *who)
 {
     int n;

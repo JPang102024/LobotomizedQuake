@@ -1,3 +1,4 @@
+/* where track n starts on the disc */
 int func_0601620c(int n)
 {
     int toc[102];

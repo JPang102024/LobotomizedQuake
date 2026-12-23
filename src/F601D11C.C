@@ -1,6 +1,7 @@
 extern int D_06069e8c, D_06069e9c;
 extern int D_06069e0c[8][4];
 
+/* weapon pictures: add number a, at (b, c), to the queue of 8 */
 void func_0601d11c(int a, int b, int c)
 {
     int i = (D_06069e8c + 1) & 7;

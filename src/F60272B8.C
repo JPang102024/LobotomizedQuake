@@ -4,6 +4,7 @@
 extern short D_06063fe2[], *D_060b0a20;
 extern void func_06027260();
 
+/* make those, turned round at random */
 ent_t *func_060272b8(int sect, int x, int y, int z, int size)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_06027260, size, 1);

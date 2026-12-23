@@ -5,6 +5,7 @@ extern void func_0602a684(), func_0602a8c0(), func_0602a664(), func_0602a9b4();
 extern unsigned short func_0601312c();
 extern void func_0603e98c();
 
+/* n groups of sparks around p */
 void func_0603ea50(vec_t *p, int sect, short c, int n)
 {
     vec_t v;

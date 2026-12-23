@@ -7,6 +7,7 @@ extern v8_t *D_060b0a1c;
 extern int D_06068160;
 extern void func_060169c8();
 
+/* get picture n ready for drawing: bring it into video memory if it is not there; returns its place */
 int func_06016c40(int n)
 {
     npic_t *p = &D_060815c0[n];

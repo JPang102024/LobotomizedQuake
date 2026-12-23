@@ -3,6 +3,7 @@ extern int D_060c2620;
 extern void func_0603b6a4();
 extern void func_0602a684();
 
+/* make a counter: waits for several signals, then sends one */
 trig_t *func_0603b780(void)
 {
     trig_t *m = (trig_t *)func_0602a7a0(func_0603b6a4, 147, 0);

@@ -5,6 +5,7 @@ extern area_t *D_060745b4;
 extern int D_06074a40[];
 extern void func_06037a88(), func_0601523c(), func_06037694();
 
+/* make that */
 ent_t *func_06037b78(int kind)
 {
     typedef struct { char pad[16]; short kind, s18; int f20, f24, f28, h; } mover_t;

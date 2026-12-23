@@ -26,6 +26,7 @@ static __inline__ void advance(info_t *i)
     i->pos.y += i->vel.y;
 }
 
+/* move a body one step, and out of what it runs into; returns what it touched (see func_06014644) */
 int func_06015310(info_t *i)
 {
     if (!(i->flags & 32)) {

@@ -2,6 +2,7 @@
 #include "PAD.H"
 extern void func_0601358c(), func_0602a810(), func_0602a7c4();
 
+/* a blow from above: plays over someone's head, then hurts them */
 void func_060283c0(ent_t *e, int msg, ent_t *who)
 {
     ent_t **own = (ent_t **)&e->path[0];

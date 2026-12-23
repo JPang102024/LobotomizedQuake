@@ -1,6 +1,7 @@
 extern int abs(int);
 extern int D_0605bddc[3], D_0605be00[3];
 
+/* the same, and how fast it dies away (d) */
 int func_06008f2c(int a, int b, int c, int d)
 {
     int ok;

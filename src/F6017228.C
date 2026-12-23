@@ -1,6 +1,7 @@
 #include "ENT.H"
 #include "ADDPIC.H"
 
+/* load a packed picture with 1 byte for a dot */
 void func_06017228(int f, int once)
 {
     short w, n;

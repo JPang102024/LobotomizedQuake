@@ -3,6 +3,7 @@
 extern int D_06063e10;
 extern void func_0601358c(), func_0602a810();
 
+/* piece of a box: bounces five times, then disappears */
 void func_0601f2c4(ent_t *e, int msg, ent_t *who)
 {
     switch (msg) {

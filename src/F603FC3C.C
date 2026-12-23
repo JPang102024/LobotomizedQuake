@@ -1,3 +1,4 @@
+/* copy an even number of bytes */
 void func_0603fc3c(short *dst, short *src, unsigned int bytes)
 {
     unsigned int i;

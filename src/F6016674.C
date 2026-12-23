@@ -1,6 +1,7 @@
 typedef struct { int a, b, c, d; char e, pad[3]; } cmd_t;
 extern char D_06074cb1;
 
+/* go on with the music */
 void func_06016674(void)
 {
     cmd_t c;

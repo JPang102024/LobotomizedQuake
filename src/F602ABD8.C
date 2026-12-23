@@ -119,7 +119,7 @@ void func_0602abd8(void)
             b = read16();
             func_06038588(a, b);
             break;
-        /* a wall that opens for the player with the rune */
+        /* the way out of the level, then a wall that opens for the player with the rune */
         case 68:
             func_060298f0(read16());
             break;

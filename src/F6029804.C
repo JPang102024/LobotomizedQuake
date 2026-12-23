@@ -8,6 +8,7 @@ extern short D_060b1270[];
 extern int D_06074a40[], D_06063e00;
 extern void func_0601358c(), func_0601df28(), func_0600d0e0();
 
+/* the way out of a level: when the player touches it, go to level e + 26 */
 void func_06029804(ent_t *me, int msg, ent_t *who)
 {
     ent_t *e = me;

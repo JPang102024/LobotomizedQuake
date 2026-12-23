@@ -2,6 +2,7 @@ extern int abs(int);
 extern int D_0605bdcc, D_06074a24, D_06074b40;
 extern int D_0605bdf4[3];
 
+/* the Ring of Shadows stops */
 void func_0600a7ec(void)
 {
     int x, y, z;

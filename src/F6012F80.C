@@ -1,6 +1,7 @@
 extern int D_060662b8[2];
 extern int D_06066278[2][8];
 
+/* give back block v; only works for the last one taken */
 void func_06012f80(int v)
 {
     int i;

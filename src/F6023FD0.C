@@ -5,6 +5,7 @@
 extern short D_06063ef4[];
 extern void func_06023aec();
 
+/* make a spawn */
 ent_t *func_06023fd0(parm_t *p)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_06023aec, 250, 5);

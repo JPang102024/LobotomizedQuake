@@ -1,6 +1,7 @@
 #include "FIXED.H"
 extern int D_060662d4;
 
+/* map: zoom out */
 void func_0601574c(void)
 {
     D_060662d4 = FIXED_MUL(D_060662d4, 60000);

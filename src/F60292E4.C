@@ -3,6 +3,7 @@ extern int D_060c2620;
 extern void func_060291a8();
 extern void func_0602a684(), func_0602a8c0();
 
+/* make a two-step lift */
 mover_t *func_060292e4(int kind)
 {
     mover_t *m = (mover_t *)func_0602a7a0(func_060291a8, 60, 3);

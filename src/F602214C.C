@@ -5,6 +5,7 @@
 extern short D_06063e80[];
 extern void func_06021cac();
 
+/* make a vore */
 ent_t *func_0602214c(parm_t *p)
 {
     ent_t *e = (ent_t *)func_0602a7a0(func_06021cac, 16, 5);

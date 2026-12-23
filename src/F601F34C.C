@@ -6,6 +6,7 @@ extern short *D_060b0a20;
 extern int D_06063e10;
 extern void func_0601f2c4();
 
+/* make a piece of a box, 11 at most at one time */
 ent_t *func_0601f34c(int sect, vec_t *pos, int pic, int frame, int arg)
 {
     ent_t *e;

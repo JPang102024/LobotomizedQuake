@@ -2,6 +2,7 @@
 extern int abs(int);
 extern int D_0605bddc[3];
 
+/* set the colour of the screen at once; returns 0 if it is out of range */
 int func_06008ef0(int a, int b, int c)
 {
     if (abs(a) <= 255 && abs(b) <= 255 && abs(c) <= 255) {

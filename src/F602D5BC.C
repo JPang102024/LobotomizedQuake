@@ -3,6 +3,7 @@ extern item_t *D_060647a8[];
 extern int D_06074cb4, D_06063d90;
 extern char D_06061bf0[8];
 
+/* options: back to the normal settings, also for the buttons */
 void func_0602d5bc(void)
 {
     int i;

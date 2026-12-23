@@ -2,6 +2,7 @@
 #include "PAD.H"
 extern void func_0603e5f4(vec_t *, int, vec_t *, int, char, char, char, char, char, char);
 
+/* 2 particles that drip down: blood */
 void func_0603e924(vec_t *p, int sect)
 {
     vec_t v;

@@ -11,6 +11,8 @@ static __inline__ int skill_file(void)
     return 0;
 }
 
+/* the language that the console is set to, as a number for the file of texts ("skill" in the helper's name is
+   wrong) */
 int func_060347b8(void)
 {
     int r;

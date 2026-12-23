@@ -1,6 +1,7 @@
 #include "ENT.H"
 #include "ADDPIC.H"
 
+/* load a picture: 32 x 32, 1 byte for a dot */
 void func_06016ef4(int f, int once)
 {
     short w;

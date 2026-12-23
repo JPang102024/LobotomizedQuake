@@ -4,6 +4,7 @@ typedef struct {
 extern s84_t D_06074cc0[];
 extern int func_0602b738();
 
+/* hurt the monsters that a shotgun has hit, each once with all its pellets together */
 int func_0602b6cc(int a, int b, int *which, int *arg, int n)
 {
     int i, c;

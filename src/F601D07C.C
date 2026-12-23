@@ -1,6 +1,7 @@
 extern char *D_060b0a2c, *D_060b0a08, *D_060b09fc;
 extern void func_0601601c();
 
+/* load the tables for the weapon pictures */
 int func_0601d07c(int f)
 {
     int n, a, b;

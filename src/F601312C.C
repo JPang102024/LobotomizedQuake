@@ -2,6 +2,7 @@
 extern int D_06063bf8;               /* table index */
 extern unsigned short D_06061bf8[];  /* table */
 
+/* the next random number, from a table of 4096 */
 int func_0601312c(void)
 {
     if (D_06063bf8 > 4095)
