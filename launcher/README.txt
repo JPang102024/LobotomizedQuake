@@ -51,9 +51,9 @@ This version lets the mouse turn the view, and has a small white crosshair. Swit
    Press Esc to get the mouse back.
 
     Move the mouse    look around
-    Left button       fire
-    Right button      jump
-    Wheel up, down    next and previous weapon
+    Left mouse button       fire
+    Right mouse button      jump
+    Mouse Wheel up, down    next and previous weapon
     W, S              walk forward and back
     A, D              step left and right
     Q, E              turn left and right
